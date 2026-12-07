@@ -3,213 +3,212 @@ Applying patches
 Starting org.bukkit.craftbukkit.Main
 *** Warning, you've not updated in a while! ***
 *** Please download a new build from https://papermc.io/downloads/paper ***
-2026-11-30T15:29:58.362992578Z ServerMain WARN Advanced terminal features are not available in this environment
-[15:29:58 INFO]: [bootstrap] Running Java 21 (OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS; Eclipse Adoptium Temurin-21.0.13.1+2) on Linux 7.0.0-1020-azure (amd64)
-[15:29:58 INFO]: [bootstrap] Loading Paper 1.21.4-232-ver/1.21.4@12d8fe0 (2025-06-09T10:15:42Z) for Minecraft 1.21.4
-[15:29:59 INFO]: [PluginInitializerManager] Initializing plugins...
-[15:29:59 INFO]: [ReobfServer] Remapping server...
-[15:30:04 INFO]: [ReobfServer] Done remapping server in 4519ms.
-[15:30:04 INFO]: [PluginRemapper] Remapping plugin 'plugins/voicechat-bukkit.jar'...
-[15:30:04 INFO]: [PluginRemapper] Done remapping plugin 'plugins/voicechat-bukkit.jar' in 264ms.
-[15:30:04 INFO]: [PluginInitializerManager] Initialized 1 plugin
-[15:30:04 INFO]: [PluginInitializerManager] Bukkit plugins (1):
+2026-12-07T15:26:32.858342297Z ServerMain WARN Advanced terminal features are not available in this environment
+[15:26:33 INFO]: [bootstrap] Running Java 21 (OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS; Eclipse Adoptium Temurin-21.0.13.1+2) on Linux 7.0.0-1020-azure (amd64)
+[15:26:33 INFO]: [bootstrap] Loading Paper 1.21.4-232-ver/1.21.4@12d8fe0 (2025-06-09T10:15:42Z) for Minecraft 1.21.4
+[15:26:34 INFO]: [PluginInitializerManager] Initializing plugins...
+[15:26:34 INFO]: [ReobfServer] Remapping server...
+[15:26:39 INFO]: [ReobfServer] Done remapping server in 4879ms.
+[15:26:39 INFO]: [PluginRemapper] Remapping plugin 'plugins/voicechat-bukkit.jar'...
+[15:26:39 INFO]: [PluginRemapper] Done remapping plugin 'plugins/voicechat-bukkit.jar' in 218ms.
+[15:26:39 INFO]: [PluginInitializerManager] Initialized 1 plugin
+[15:26:39 INFO]: [PluginInitializerManager] Bukkit plugins (1):
  - voicechat (2.6.27)
-[15:30:08 INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
-[15:30:08 INFO]: Found new data pack file/bukkit, loading it automatically
-[15:30:08 INFO]: Found new data pack paper, loading it automatically
-[15:30:09 INFO]: No existing world data, creating new world
-[15:30:09 ERROR]: No key layers in MapLike[{}]
-[15:30:10 INFO]: Loaded 1370 recipes
-[15:30:10 INFO]: Loaded 1481 advancements
-[15:30:10 INFO]: [MCTypeRegistry] Initialising converters for DataConverter...
-[15:30:10 INFO]: [MCTypeRegistry] Finished initialising converters for DataConverter in 218.8ms
-[15:30:10 INFO]: Starting minecraft server version 1.21.4
-[15:30:10 INFO]: Loading properties
-[15:30:10 INFO]: This server is running Paper version 1.21.4-232-ver/1.21.4@12d8fe0 (2025-06-09T10:15:42Z) (Implementing API version 1.21.4-R0.1-SNAPSHOT)
-[15:30:10 INFO]: [spark] This server bundles the spark profiler. For more information please visit https://docs.papermc.io/paper/profiling
-[15:30:10 INFO]: Server Ping Player Sample Count: 12
-[15:30:10 INFO]: Using 4 threads for Netty based IO
-[15:30:11 INFO]: [MoonriseCommon] Paper is using 1 worker threads, 1 I/O threads
-[15:30:11 INFO]: [ChunkTaskScheduler] Chunk system is using population gen parallelism: true
-[15:30:11 INFO]: Default game type: SURVIVAL
-[15:30:11 INFO]: Generating keypair
-[15:30:11 INFO]: Starting Minecraft server on *:25565
-[15:30:11 INFO]: Using epoll channel type
-[15:30:11 INFO]: Paper: Using libdeflate (Linux x86_64) compression from Velocity.
-[15:30:11 INFO]: Paper: Using OpenSSL 3.x.x (Linux x86_64) cipher from Velocity.
-[15:30:11 INFO]: [voicechat] Loading server plugin voicechat v2.6.27
-[15:30:11 WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
-[15:30:11 WARN]: The server will make no attempt to authenticate usernames. Beware.
-[15:30:11 WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
-[15:30:11 WARN]: To change this, set "online-mode" to "true" in the server.properties file.
-[15:30:11 INFO]: Preparing level "world"
-[15:30:11 ERROR]: No key layers in MapLike[{}]
-[15:30:11 ERROR]: No key layers in MapLike[{}]
-[15:30:12 ERROR]: No key layers in MapLike[{}]
-[15:30:13 INFO]: Preparing start region for dimension minecraft:overworld
-[15:30:13 INFO]: Preparing spawn area: 2%
-[15:30:13 INFO]: Time elapsed: 191 ms
-[15:30:13 INFO]: Preparing start region for dimension minecraft:the_nether
-[15:30:13 INFO]: Preparing spawn area: 2%
-[15:30:13 INFO]: Preparing spawn area: 18%
-[15:30:14 INFO]: Preparing spawn area: 28%
-[15:30:14 INFO]: Preparing spawn area: 51%
-[15:30:14 INFO]: Time elapsed: 1735 ms
-[15:30:14 INFO]: Preparing start region for dimension minecraft:the_end
-[15:30:14 INFO]: Preparing spawn area: 2%
-[15:30:15 INFO]: Preparing spawn area: 20%
-[15:30:15 INFO]: Time elapsed: 558 ms
-[15:30:15 INFO]: [voicechat] Enabling voicechat v2.6.27
-[15:30:15 INFO]: [voicechat] Initializing compatibility for version 1.21.4-R0.1
-[15:30:15 INFO]: [voicechat] Compatibility version 20
-[15:30:15 INFO]: [voicechat] Successfully initialized commodore command completion
-[15:30:16 INFO]: [spark] Starting background profiler...
-[15:30:16 INFO]: Done preparing level "world" (5.256s)
-[15:30:16 INFO]: Running delayed init tasks
-[15:30:16 INFO]: Done (19.628s)! For help, type "help"
-[15:30:16 INFO]: *************************************************************************************
-[15:30:16 INFO]: This is the first time you're starting this server.
-[15:30:16 INFO]: It's recommended you read our 'Getting Started' documentation for guidance.
-[15:30:16 INFO]: View this and more helpful information here: https://docs.papermc.io/paper/next-steps
-[15:30:16 INFO]: *************************************************************************************
-[15:30:16 INFO]: [voicechat] Loading plugins
-[15:30:16 INFO]: [voicechat] Loaded 0 plugin(s)
-[15:30:16 INFO]: [voicechat] Initializing plugins
-[15:30:16 INFO]: [voicechat] Initialized 0 plugin(s)
-[15:30:16 WARN]: [voicechat] Running in offline mode - Voice chat encryption is not secure!
-[15:30:16 INFO]: [voicechat] Voice chat server started at port 24454
-[15:30:28 INFO]: UUID of player mcvoice_probe is 505ae21d-a3e5-3a31-941c-a3df5dab234e
-[15:30:29 INFO]: mcvoice_probe joined the game
-[15:30:29 INFO]: mcvoice_probe[/127.0.0.1:48814] logged in with entity id 21 at ([world]3.5, -60.0, -8.5)
-[15:30:29 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
-[15:30:29 INFO]: [voicechat] Sent secret to mcvoice_probe
-[15:30:29 INFO]: [voicechat] Successfully authenticated player 505ae21d-a3e5-3a31-941c-a3df5dab234e
-[15:30:29 INFO]: [voicechat] Successfully validated connection of player 505ae21d-a3e5-3a31-941c-a3df5dab234e
-[15:30:29 INFO]: [voicechat] Player mcvoice_probe (505ae21d-a3e5-3a31-941c-a3df5dab234e) successfully connected to voice chat
-[15:30:31 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
-[15:30:31 WARN]: [voicechat] Player already requested secret - ignoring
-[15:30:32 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
-[15:30:32 WARN]: [voicechat] Player already requested secret - ignoring
-[15:30:33 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
-[15:30:33 WARN]: [voicechat] Player already requested secret - ignoring
-[15:30:34 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
-[15:30:34 WARN]: [voicechat] Player already requested secret - ignoring
-[15:30:35 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
-[15:30:35 WARN]: [voicechat] Player already requested secret - ignoring
-[15:30:36 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
-[15:30:36 WARN]: [voicechat] Player already requested secret - ignoring
-[15:30:37 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
-[15:30:37 WARN]: [voicechat] Player already requested secret - ignoring
-[15:30:38 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
-[15:30:38 WARN]: [voicechat] Player already requested secret - ignoring
-[15:30:39 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
-[15:30:39 WARN]: [voicechat] Player already requested secret - ignoring
-[15:30:40 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
-[15:30:40 WARN]: [voicechat] Player already requested secret - ignoring
-[15:30:40 INFO]: [voicechat] Player 505ae21d-a3e5-3a31-941c-a3df5dab234e timed out
-[15:30:40 INFO]: [voicechat] Reconnecting player mcvoice_probe
-[15:30:40 INFO]: [voicechat] Sent secret to mcvoice_probe
-[15:30:40 INFO]: [voicechat] Successfully authenticated player 505ae21d-a3e5-3a31-941c-a3df5dab234e
-[15:30:41 INFO]: [voicechat] Successfully validated connection of player 505ae21d-a3e5-3a31-941c-a3df5dab234e
-[15:30:41 INFO]: [voicechat] Player mcvoice_probe (505ae21d-a3e5-3a31-941c-a3df5dab234e) successfully connected to voice chat
-[15:30:46 INFO]: mcvoice_probe lost connection: Disconnected
-[15:30:46 INFO]: [voicechat] Disconnecting client mcvoice_probe
-[15:30:46 INFO]: mcvoice_probe left the game
-[15:30:47 INFO]: UUID of player mcvoice_probe is 505ae21d-a3e5-3a31-941c-a3df5dab234e
-[15:30:47 INFO]: mcvoice_probe joined the game
-[15:30:47 INFO]: mcvoice_probe[/127.0.0.1:55162] logged in with entity id 111 at ([world]3.5, -60.0, -8.5)
-[15:30:47 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
-[15:30:47 INFO]: [voicechat] Sent secret to mcvoice_probe
-[15:30:47 INFO]: [voicechat] Successfully authenticated player 505ae21d-a3e5-3a31-941c-a3df5dab234e
-[15:30:47 INFO]: [voicechat] Successfully validated connection of player 505ae21d-a3e5-3a31-941c-a3df5dab234e
-[15:30:47 INFO]: [voicechat] Player mcvoice_probe (505ae21d-a3e5-3a31-941c-a3df5dab234e) successfully connected to voice chat
-[15:30:48 INFO]: UUID of player mcvoice_sender is 0e29f872-0cb2-34ab-94b9-8d6e2f980b53
-[15:30:48 INFO]: mcvoice_sender joined the game
-[15:30:48 INFO]: mcvoice_sender[/127.0.0.1:55172] logged in with entity id 112 at ([world]-5.5, -60.0, 10.5)
-[15:30:48 INFO]: [voicechat] Received secret request of mcvoice_sender (20)
-[15:30:48 INFO]: [voicechat] Sent secret to mcvoice_sender
-[15:30:48 INFO]: [voicechat] Successfully authenticated player 0e29f872-0cb2-34ab-94b9-8d6e2f980b53
-[15:30:49 INFO]: [voicechat] Successfully validated connection of player 0e29f872-0cb2-34ab-94b9-8d6e2f980b53
-[15:30:49 INFO]: [voicechat] Player mcvoice_sender (0e29f872-0cb2-34ab-94b9-8d6e2f980b53) successfully connected to voice chat
-[15:30:54 INFO]: mcvoice_sender lost connection: Disconnected
-[15:30:54 INFO]: [voicechat] Disconnecting client mcvoice_sender
-[15:30:54 INFO]: mcvoice_sender left the game
-[15:30:55 INFO]: UUID of player mcvoice_sender is 0e29f872-0cb2-34ab-94b9-8d6e2f980b53
-[15:30:56 INFO]: mcvoice_sender joined the game
-[15:30:56 INFO]: mcvoice_sender[/127.0.0.1:57806] logged in with entity id 113 at ([world]-5.5, -60.0, 10.5)
-[15:30:56 INFO]: [voicechat] Received secret request of mcvoice_sender (20)
-[15:30:56 INFO]: [voicechat] Sent secret to mcvoice_sender
-[15:30:56 INFO]: [voicechat] Successfully authenticated player 0e29f872-0cb2-34ab-94b9-8d6e2f980b53
-[15:30:56 INFO]: [voicechat] Successfully validated connection of player 0e29f872-0cb2-34ab-94b9-8d6e2f980b53
-[15:30:56 INFO]: [voicechat] Player mcvoice_sender (0e29f872-0cb2-34ab-94b9-8d6e2f980b53) successfully connected to voice chat
-[15:31:02 INFO]: mcvoice_sender lost connection: Disconnected
-[15:31:02 INFO]: [voicechat] Disconnecting client mcvoice_sender
-[15:31:02 INFO]: mcvoice_sender left the game
-[15:31:10 INFO]: mcvoice_probe lost connection: Disconnected
-[15:31:10 INFO]: [voicechat] Disconnecting client mcvoice_probe
-[15:31:10 INFO]: mcvoice_probe left the game
-[15:31:10 INFO]: UUID of player mcvoice_probe is 505ae21d-a3e5-3a31-941c-a3df5dab234e
-[15:31:10 INFO]: mcvoice_probe joined the game
-[15:31:10 INFO]: mcvoice_probe[/127.0.0.1:39254] logged in with entity id 119 at ([world]3.5, -60.0, -8.5)
-[15:31:10 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
-[15:31:10 INFO]: [voicechat] Sent secret to mcvoice_probe
-[15:31:11 INFO]: [voicechat] Successfully authenticated player 505ae21d-a3e5-3a31-941c-a3df5dab234e
-[15:31:11 INFO]: [voicechat] Successfully validated connection of player 505ae21d-a3e5-3a31-941c-a3df5dab234e
-[15:31:11 INFO]: [voicechat] Player mcvoice_probe (505ae21d-a3e5-3a31-941c-a3df5dab234e) successfully connected to voice chat
-[15:31:12 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
-[15:31:12 WARN]: [voicechat] Player already requested secret - ignoring
-[15:31:13 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
-[15:31:13 WARN]: [voicechat] Player already requested secret - ignoring
-[15:31:14 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
-[15:31:14 WARN]: [voicechat] Player already requested secret - ignoring
-[15:31:15 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
-[15:31:15 WARN]: [voicechat] Player already requested secret - ignoring
-[15:31:16 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
-[15:31:16 WARN]: [voicechat] Player already requested secret - ignoring
-[15:31:17 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
-[15:31:17 WARN]: [voicechat] Player already requested secret - ignoring
-[15:31:18 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
-[15:31:18 WARN]: [voicechat] Player already requested secret - ignoring
-[15:31:19 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
-[15:31:19 WARN]: [voicechat] Player already requested secret - ignoring
-[15:31:20 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
-[15:31:20 WARN]: [voicechat] Player already requested secret - ignoring
-[15:31:21 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
-[15:31:21 WARN]: [voicechat] Player already requested secret - ignoring
-[15:31:22 INFO]: [voicechat] Player 505ae21d-a3e5-3a31-941c-a3df5dab234e timed out
-[15:31:22 INFO]: [voicechat] Reconnecting player mcvoice_probe
-[15:31:22 INFO]: [voicechat] Sent secret to mcvoice_probe
-[15:31:22 INFO]: [voicechat] Successfully authenticated player 505ae21d-a3e5-3a31-941c-a3df5dab234e
-[15:31:22 INFO]: [voicechat] Successfully validated connection of player 505ae21d-a3e5-3a31-941c-a3df5dab234e
-[15:31:22 INFO]: [voicechat] Player mcvoice_probe (505ae21d-a3e5-3a31-941c-a3df5dab234e) successfully connected to voice chat
-[15:31:24 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
-[15:31:24 WARN]: [voicechat] Player already requested secret - ignoring
-[15:31:25 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
-[15:31:25 WARN]: [voicechat] Player already requested secret - ignoring
-[15:31:26 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
-[15:31:26 WARN]: [voicechat] Player already requested secret - ignoring
-[15:31:27 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
-[15:31:27 WARN]: [voicechat] Player already requested secret - ignoring
-[15:31:28 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
-[15:31:28 WARN]: [voicechat] Player already requested secret - ignoring
-[15:31:29 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
-[15:31:29 WARN]: [voicechat] Player already requested secret - ignoring
-[15:31:30 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
-[15:31:30 WARN]: [voicechat] Player already requested secret - ignoring
-[15:31:31 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
-[15:31:31 WARN]: [voicechat] Player already requested secret - ignoring
-[15:31:32 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
-[15:31:32 WARN]: [voicechat] Player already requested secret - ignoring
-[15:31:33 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
-[15:31:33 WARN]: [voicechat] Player already requested secret - ignoring
-[15:31:34 INFO]: [voicechat] Player 505ae21d-a3e5-3a31-941c-a3df5dab234e timed out
-[15:31:34 INFO]: [voicechat] Reconnecting player mcvoice_probe
-[15:31:34 INFO]: [voicechat] Sent secret to mcvoice_probe
-[15:31:34 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
-[15:31:34 WARN]: [voicechat] Player already requested secret - ignoring
-[15:31:34 INFO]: [voicechat] Successfully authenticated player 505ae21d-a3e5-3a31-941c-a3df5dab234e
-[15:31:34 INFO]: [voicechat] Successfully validated connection of player 505ae21d-a3e5-3a31-941c-a3df5dab234e
-[15:31:34 INFO]: [voicechat] Player mcvoice_probe (505ae21d-a3e5-3a31-941c-a3df5dab234e) successfully connected to voice chat
-[15:31:40 INFO]: mcvoice_probe lost connection: Disconnected
-[15:31:40 INFO]: [voicechat] Disconnecting client mcvoice_probe
-[15:31:40 INFO]: mcvoice_probe left the game
+[15:26:44 INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[15:26:44 INFO]: Found new data pack file/bukkit, loading it automatically
+[15:26:44 INFO]: Found new data pack paper, loading it automatically
+[15:26:45 INFO]: No existing world data, creating new world
+[15:26:45 ERROR]: No key layers in MapLike[{}]
+[15:26:45 INFO]: Loaded 1370 recipes
+[15:26:45 INFO]: Loaded 1481 advancements
+[15:26:45 INFO]: [MCTypeRegistry] Initialising converters for DataConverter...
+[15:26:46 INFO]: [MCTypeRegistry] Finished initialising converters for DataConverter in 166.5ms
+[15:26:46 INFO]: Starting minecraft server version 1.21.4
+[15:26:46 INFO]: Loading properties
+[15:26:46 INFO]: This server is running Paper version 1.21.4-232-ver/1.21.4@12d8fe0 (2025-06-09T10:15:42Z) (Implementing API version 1.21.4-R0.1-SNAPSHOT)
+[15:26:46 INFO]: [spark] This server bundles the spark profiler. For more information please visit https://docs.papermc.io/paper/profiling
+[15:26:46 INFO]: Server Ping Player Sample Count: 12
+[15:26:46 INFO]: Using 4 threads for Netty based IO
+[15:26:47 INFO]: [MoonriseCommon] Paper is using 1 worker threads, 1 I/O threads
+[15:26:47 INFO]: [ChunkTaskScheduler] Chunk system is using population gen parallelism: true
+[15:26:47 INFO]: Default game type: SURVIVAL
+[15:26:47 INFO]: Generating keypair
+[15:26:47 INFO]: Starting Minecraft server on *:25565
+[15:26:47 INFO]: Using epoll channel type
+[15:26:47 INFO]: Paper: Using libdeflate (Linux x86_64) compression from Velocity.
+[15:26:47 INFO]: Paper: Using OpenSSL 3.x.x (Linux x86_64) cipher from Velocity.
+[15:26:47 INFO]: [voicechat] Loading server plugin voicechat v2.6.27
+[15:26:47 WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[15:26:47 WARN]: The server will make no attempt to authenticate usernames. Beware.
+[15:26:47 WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[15:26:47 WARN]: To change this, set "online-mode" to "true" in the server.properties file.
+[15:26:47 INFO]: Preparing level "world"
+[15:26:47 ERROR]: No key layers in MapLike[{}]
+[15:26:48 ERROR]: No key layers in MapLike[{}]
+[15:26:49 ERROR]: No key layers in MapLike[{}]
+[15:26:49 INFO]: Preparing start region for dimension minecraft:overworld
+[15:26:49 INFO]: Preparing spawn area: 2%
+[15:26:49 INFO]: Time elapsed: 196 ms
+[15:26:49 INFO]: Preparing start region for dimension minecraft:the_nether
+[15:26:49 INFO]: Preparing spawn area: 2%
+[15:26:50 INFO]: Preparing spawn area: 8%
+[15:26:50 INFO]: Preparing spawn area: 20%
+[15:26:51 INFO]: Preparing spawn area: 51%
+[15:26:51 INFO]: Time elapsed: 1981 ms
+[15:26:51 INFO]: Preparing start region for dimension minecraft:the_end
+[15:26:51 INFO]: Preparing spawn area: 2%
+[15:26:51 INFO]: Time elapsed: 383 ms
+[15:26:51 INFO]: [voicechat] Enabling voicechat v2.6.27
+[15:26:51 INFO]: [voicechat] Initializing compatibility for version 1.21.4-R0.1
+[15:26:52 INFO]: [voicechat] Compatibility version 20
+[15:26:52 INFO]: [voicechat] Successfully initialized commodore command completion
+[15:26:52 INFO]: [spark] Starting background profiler...
+[15:26:53 INFO]: Done preparing level "world" (5.420s)
+[15:26:53 INFO]: Running delayed init tasks
+[15:26:53 INFO]: Done (21.554s)! For help, type "help"
+[15:26:53 INFO]: *************************************************************************************
+[15:26:53 INFO]: This is the first time you're starting this server.
+[15:26:53 INFO]: It's recommended you read our 'Getting Started' documentation for guidance.
+[15:26:53 INFO]: View this and more helpful information here: https://docs.papermc.io/paper/next-steps
+[15:26:53 INFO]: *************************************************************************************
+[15:26:53 INFO]: [voicechat] Loading plugins
+[15:26:53 INFO]: [voicechat] Loaded 0 plugin(s)
+[15:26:53 INFO]: [voicechat] Initializing plugins
+[15:26:53 INFO]: [voicechat] Initialized 0 plugin(s)
+[15:26:53 WARN]: [voicechat] Running in offline mode - Voice chat encryption is not secure!
+[15:26:53 INFO]: [voicechat] Voice chat server started at port 24454
+[15:27:04 INFO]: UUID of player mcvoice_probe is 505ae21d-a3e5-3a31-941c-a3df5dab234e
+[15:27:05 INFO]: mcvoice_probe joined the game
+[15:27:05 INFO]: mcvoice_probe[/127.0.0.1:35864] logged in with entity id 31 at ([world]5.5, -60.0, -6.5)
+[15:27:05 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
+[15:27:05 INFO]: [voicechat] Sent secret to mcvoice_probe
+[15:27:05 INFO]: [voicechat] Successfully authenticated player 505ae21d-a3e5-3a31-941c-a3df5dab234e
+[15:27:05 INFO]: [voicechat] Successfully validated connection of player 505ae21d-a3e5-3a31-941c-a3df5dab234e
+[15:27:05 INFO]: [voicechat] Player mcvoice_probe (505ae21d-a3e5-3a31-941c-a3df5dab234e) successfully connected to voice chat
+[15:27:07 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
+[15:27:07 WARN]: [voicechat] Player already requested secret - ignoring
+[15:27:08 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
+[15:27:08 WARN]: [voicechat] Player already requested secret - ignoring
+[15:27:09 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
+[15:27:09 WARN]: [voicechat] Player already requested secret - ignoring
+[15:27:10 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
+[15:27:10 WARN]: [voicechat] Player already requested secret - ignoring
+[15:27:11 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
+[15:27:11 WARN]: [voicechat] Player already requested secret - ignoring
+[15:27:12 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
+[15:27:12 WARN]: [voicechat] Player already requested secret - ignoring
+[15:27:13 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
+[15:27:13 WARN]: [voicechat] Player already requested secret - ignoring
+[15:27:14 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
+[15:27:14 WARN]: [voicechat] Player already requested secret - ignoring
+[15:27:15 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
+[15:27:15 WARN]: [voicechat] Player already requested secret - ignoring
+[15:27:16 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
+[15:27:16 WARN]: [voicechat] Player already requested secret - ignoring
+[15:27:17 INFO]: [voicechat] Player 505ae21d-a3e5-3a31-941c-a3df5dab234e timed out
+[15:27:17 INFO]: [voicechat] Reconnecting player mcvoice_probe
+[15:27:17 INFO]: [voicechat] Sent secret to mcvoice_probe
+[15:27:17 INFO]: [voicechat] Successfully authenticated player 505ae21d-a3e5-3a31-941c-a3df5dab234e
+[15:27:17 INFO]: [voicechat] Successfully validated connection of player 505ae21d-a3e5-3a31-941c-a3df5dab234e
+[15:27:17 INFO]: [voicechat] Player mcvoice_probe (505ae21d-a3e5-3a31-941c-a3df5dab234e) successfully connected to voice chat
+[15:27:23 INFO]: mcvoice_probe lost connection: Disconnected
+[15:27:23 INFO]: [voicechat] Disconnecting client mcvoice_probe
+[15:27:23 INFO]: mcvoice_probe left the game
+[15:27:23 INFO]: UUID of player mcvoice_probe is 505ae21d-a3e5-3a31-941c-a3df5dab234e
+[15:27:23 INFO]: mcvoice_probe joined the game
+[15:27:23 INFO]: mcvoice_probe[/127.0.0.1:39592] logged in with entity id 109 at ([world]5.5, -60.0, -6.5)
+[15:27:23 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
+[15:27:23 INFO]: [voicechat] Sent secret to mcvoice_probe
+[15:27:23 INFO]: [voicechat] Successfully authenticated player 505ae21d-a3e5-3a31-941c-a3df5dab234e
+[15:27:24 INFO]: [voicechat] Successfully validated connection of player 505ae21d-a3e5-3a31-941c-a3df5dab234e
+[15:27:24 INFO]: [voicechat] Player mcvoice_probe (505ae21d-a3e5-3a31-941c-a3df5dab234e) successfully connected to voice chat
+[15:27:24 INFO]: UUID of player mcvoice_sender is 0e29f872-0cb2-34ab-94b9-8d6e2f980b53
+[15:27:24 INFO]: mcvoice_sender joined the game
+[15:27:24 INFO]: mcvoice_sender[/127.0.0.1:39606] logged in with entity id 115 at ([world]-0.5, -60.0, 3.5)
+[15:27:24 INFO]: [voicechat] Received secret request of mcvoice_sender (20)
+[15:27:24 INFO]: [voicechat] Sent secret to mcvoice_sender
+[15:27:24 INFO]: [voicechat] Successfully authenticated player 0e29f872-0cb2-34ab-94b9-8d6e2f980b53
+[15:27:25 INFO]: [voicechat] Successfully validated connection of player 0e29f872-0cb2-34ab-94b9-8d6e2f980b53
+[15:27:25 INFO]: [voicechat] Player mcvoice_sender (0e29f872-0cb2-34ab-94b9-8d6e2f980b53) successfully connected to voice chat
+[15:27:30 INFO]: mcvoice_sender lost connection: Disconnected
+[15:27:30 INFO]: [voicechat] Disconnecting client mcvoice_sender
+[15:27:30 INFO]: mcvoice_sender left the game
+[15:27:32 INFO]: UUID of player mcvoice_sender is 0e29f872-0cb2-34ab-94b9-8d6e2f980b53
+[15:27:32 INFO]: mcvoice_sender joined the game
+[15:27:32 INFO]: mcvoice_sender[/127.0.0.1:54212] logged in with entity id 118 at ([world]-0.5, -60.0, 3.5)
+[15:27:32 INFO]: [voicechat] Received secret request of mcvoice_sender (20)
+[15:27:32 INFO]: [voicechat] Sent secret to mcvoice_sender
+[15:27:32 INFO]: [voicechat] Successfully authenticated player 0e29f872-0cb2-34ab-94b9-8d6e2f980b53
+[15:27:32 INFO]: [voicechat] Successfully validated connection of player 0e29f872-0cb2-34ab-94b9-8d6e2f980b53
+[15:27:32 INFO]: [voicechat] Player mcvoice_sender (0e29f872-0cb2-34ab-94b9-8d6e2f980b53) successfully connected to voice chat
+[15:27:38 INFO]: mcvoice_sender lost connection: Disconnected
+[15:27:38 INFO]: [voicechat] Disconnecting client mcvoice_sender
+[15:27:38 INFO]: mcvoice_sender left the game
+[15:27:46 INFO]: mcvoice_probe lost connection: Disconnected
+[15:27:46 INFO]: [voicechat] Disconnecting client mcvoice_probe
+[15:27:46 INFO]: mcvoice_probe left the game
+[15:27:47 INFO]: UUID of player mcvoice_probe is 505ae21d-a3e5-3a31-941c-a3df5dab234e
+[15:27:47 INFO]: mcvoice_probe joined the game
+[15:27:47 INFO]: mcvoice_probe[/127.0.0.1:57712] logged in with entity id 124 at ([world]5.5, -60.0, -6.5)
+[15:27:47 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
+[15:27:47 INFO]: [voicechat] Sent secret to mcvoice_probe
+[15:27:47 INFO]: [voicechat] Successfully authenticated player 505ae21d-a3e5-3a31-941c-a3df5dab234e
+[15:27:47 INFO]: [voicechat] Successfully validated connection of player 505ae21d-a3e5-3a31-941c-a3df5dab234e
+[15:27:47 INFO]: [voicechat] Player mcvoice_probe (505ae21d-a3e5-3a31-941c-a3df5dab234e) successfully connected to voice chat
+[15:27:48 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
+[15:27:48 WARN]: [voicechat] Player already requested secret - ignoring
+[15:27:49 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
+[15:27:49 WARN]: [voicechat] Player already requested secret - ignoring
+[15:27:50 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
+[15:27:50 WARN]: [voicechat] Player already requested secret - ignoring
+[15:27:51 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
+[15:27:51 WARN]: [voicechat] Player already requested secret - ignoring
+[15:27:52 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
+[15:27:52 WARN]: [voicechat] Player already requested secret - ignoring
+[15:27:53 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
+[15:27:53 WARN]: [voicechat] Player already requested secret - ignoring
+[15:27:54 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
+[15:27:54 WARN]: [voicechat] Player already requested secret - ignoring
+[15:27:55 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
+[15:27:55 WARN]: [voicechat] Player already requested secret - ignoring
+[15:27:56 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
+[15:27:56 WARN]: [voicechat] Player already requested secret - ignoring
+[15:27:57 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
+[15:27:57 WARN]: [voicechat] Player already requested secret - ignoring
+[15:27:58 INFO]: [voicechat] Player 505ae21d-a3e5-3a31-941c-a3df5dab234e timed out
+[15:27:58 INFO]: [voicechat] Reconnecting player mcvoice_probe
+[15:27:58 INFO]: [voicechat] Sent secret to mcvoice_probe
+[15:27:58 INFO]: [voicechat] Successfully authenticated player 505ae21d-a3e5-3a31-941c-a3df5dab234e
+[15:27:58 INFO]: [voicechat] Successfully validated connection of player 505ae21d-a3e5-3a31-941c-a3df5dab234e
+[15:27:58 INFO]: [voicechat] Player mcvoice_probe (505ae21d-a3e5-3a31-941c-a3df5dab234e) successfully connected to voice chat
+[15:28:00 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
+[15:28:00 WARN]: [voicechat] Player already requested secret - ignoring
+[15:28:01 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
+[15:28:01 WARN]: [voicechat] Player already requested secret - ignoring
+[15:28:02 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
+[15:28:02 WARN]: [voicechat] Player already requested secret - ignoring
+[15:28:03 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
+[15:28:03 WARN]: [voicechat] Player already requested secret - ignoring
+[15:28:04 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
+[15:28:04 WARN]: [voicechat] Player already requested secret - ignoring
+[15:28:05 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
+[15:28:05 WARN]: [voicechat] Player already requested secret - ignoring
+[15:28:06 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
+[15:28:06 WARN]: [voicechat] Player already requested secret - ignoring
+[15:28:07 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
+[15:28:07 WARN]: [voicechat] Player already requested secret - ignoring
+[15:28:08 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
+[15:28:08 WARN]: [voicechat] Player already requested secret - ignoring
+[15:28:09 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
+[15:28:09 WARN]: [voicechat] Player already requested secret - ignoring
+[15:28:10 INFO]: [voicechat] Player 505ae21d-a3e5-3a31-941c-a3df5dab234e timed out
+[15:28:10 INFO]: [voicechat] Reconnecting player mcvoice_probe
+[15:28:10 INFO]: [voicechat] Sent secret to mcvoice_probe
+[15:28:10 INFO]: [voicechat] Received secret request of mcvoice_probe (20)
+[15:28:10 WARN]: [voicechat] Player already requested secret - ignoring
+[15:28:10 INFO]: [voicechat] Successfully authenticated player 505ae21d-a3e5-3a31-941c-a3df5dab234e
+[15:28:11 INFO]: [voicechat] Successfully validated connection of player 505ae21d-a3e5-3a31-941c-a3df5dab234e
+[15:28:11 INFO]: [voicechat] Player mcvoice_probe (505ae21d-a3e5-3a31-941c-a3df5dab234e) successfully connected to voice chat
+[15:28:16 INFO]: mcvoice_probe lost connection: Disconnected
+[15:28:16 INFO]: [voicechat] Disconnecting client mcvoice_probe
+[15:28:16 INFO]: mcvoice_probe left the game
