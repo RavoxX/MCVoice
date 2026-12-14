@@ -1,11 +1,7 @@
 {
   "fabric-loom": {
-    "latest": "1.20.0-alpha.37",
+    "latest": "1.20.2",
     "recent": [
-      "1.20.0-alpha.15",
-      "1.20.0-alpha.16",
-      "1.20.0-alpha.17",
-      "1.20.0-alpha.18",
       "1.20.0-alpha.19",
       "1.19.4",
       "1.20.0-alpha.21",
@@ -26,16 +22,16 @@
       "1.20.0-alpha.34",
       "1.20.0-alpha.35",
       "1.20.0-alpha.36",
-      "1.20.0-alpha.37"
+      "1.20.0-alpha.37",
+      "1.20.0-alpha.39",
+      "1.20.1",
+      "1.20-SNAPSHOT",
+      "1.20.2"
     ]
   },
   "fabric-loom-legacy-id": {
-    "latest": "1.20.0-alpha.37",
+    "latest": "1.20.2",
     "recent": [
-      "1.20.0-alpha.15",
-      "1.20.0-alpha.16",
-      "1.20.0-alpha.17",
-      "1.20.0-alpha.18",
       "1.20.0-alpha.19",
       "1.19.4",
       "1.20.0-alpha.21",
@@ -56,16 +52,16 @@
       "1.20.0-alpha.34",
       "1.20.0-alpha.35",
       "1.20.0-alpha.36",
-      "1.20.0-alpha.37"
+      "1.20.0-alpha.37",
+      "1.20.0-alpha.39",
+      "1.20-SNAPSHOT",
+      "1.20.1",
+      "1.20.2"
     ]
   },
   "fabric-loom-remap": {
-    "latest": "1.20.0-alpha.37",
+    "latest": "1.20.2",
     "recent": [
-      "1.20.0-alpha.15",
-      "1.20.0-alpha.16",
-      "1.20.0-alpha.17",
-      "1.20.0-alpha.18",
       "1.20.0-alpha.19",
       "1.19.4",
       "1.20.0-alpha.21",
@@ -86,7 +82,11 @@
       "1.20.0-alpha.34",
       "1.20.0-alpha.35",
       "1.20.0-alpha.36",
-      "1.20.0-alpha.37"
+      "1.20.0-alpha.37",
+      "1.20.0-alpha.39",
+      "1.20.1",
+      "1.20-SNAPSHOT",
+      "1.20.2"
     ]
   },
   "forgegradle": {
@@ -210,9 +210,8 @@
     ]
   },
   "neoforge-moddev": {
-    "latest": "2.0.149",
+    "latest": "2.0.150",
     "recent": [
-      "2.0.120",
       "2.0.121",
       "2.0.122",
       "2.0.123",
@@ -236,132 +235,43 @@
       "2.0.146",
       "2.0.147",
       "2.0.148",
-      "2.0.149"
+      "2.0.149",
+      "2.0.150"
     ]
   },
   "simple-voice-chat": [
     {
-      "version": "fabric-2.6.27+26.4-rc-1",
+      "version": "fabric-2.6.28+26.4",
       "loaders": [
         "fabric"
       ],
       "game_versions": [
-        "26.4-rc-1"
+        "26.4"
       ],
-      "published": "2026-12-03T18:50:33.874444Z"
+      "published": "2026-12-12T17:48:18.489872Z"
     },
     {
-      "version": "fabric-2.6.27+26.4-pre-3",
-      "loaders": [
-        "fabric"
-      ],
-      "game_versions": [
-        "26.4-pre-3"
-      ],
-      "published": "2026-12-01T16:22:15.879826Z"
-    },
-    {
-      "version": "fabric-2.6.27+26.4-pre-2",
-      "loaders": [
-        "fabric"
-      ],
-      "game_versions": [
-        "26.4-pre-2"
-      ],
-      "published": "2026-11-27T13:06:41.838963Z"
-    },
-    {
-      "version": "fabric-2.6.27+26.4-pre-1",
-      "loaders": [
-        "fabric"
-      ],
-      "game_versions": [
-        "26.4-pre-1"
-      ],
-      "published": "2026-11-24T15:39:04.756146Z"
-    },
-    {
-      "version": "fabric-2.6.27+26.4-snapshot-10",
-      "loaders": [
-        "fabric"
-      ],
-      "game_versions": [
-        "26.4-snapshot-10"
-      ],
-      "published": "2026-11-17T18:29:07.368716Z"
-    },
-    {
-      "version": "fabric-2.6.27+26.4-snapshot-8",
-      "loaders": [
-        "fabric"
-      ],
-      "game_versions": [
-        "26.4-snapshot-8"
-      ],
-      "published": "2026-11-10T18:54:41.725284Z"
-    },
-    {
-      "version": "fabric-2.6.27+26.4-snapshot-7",
-      "loaders": [
-        "fabric"
-      ],
-      "game_versions": [
-        "26.4-snapshot-7"
-      ],
-      "published": "2026-11-03T16:05:07.026104Z"
-    },
-    {
-      "version": "fabric-2.6.27+26.4-snapshot-6",
-      "loaders": [
-        "fabric"
-      ],
-      "game_versions": [
-        "26.4-snapshot-6"
-      ],
-      "published": "2026-10-28T08:55:40.066801Z"
-    },
-    {
-      "version": "fabric-2.6.27+26.3",
-      "loaders": [
-        "fabric"
-      ],
-      "game_versions": [
-        "26.3"
-      ],
-      "published": "2026-10-28T08:54:34.575564Z"
-    },
-    {
-      "version": "neoforge-2.6.27+26.3",
+      "version": "neoforge-2.6.28+26.4",
       "loaders": [
         "neoforge"
       ],
       "game_versions": [
-        "26.3"
+        "26.4"
       ],
-      "published": "2026-10-28T08:53:22.076727Z"
+      "published": "2026-12-12T17:47:10.914583Z"
     },
     {
-      "version": "forge-2.6.27+26.3",
+      "version": "forge-2.6.28+26.4",
       "loaders": [
         "forge"
       ],
       "game_versions": [
-        "26.3"
+        "26.4"
       ],
-      "published": "2026-10-28T08:52:16.347983Z"
+      "published": "2026-12-12T17:46:12.084829Z"
     },
     {
-      "version": "quilt-2.6.27+26.3",
-      "loaders": [
-        "quilt"
-      ],
-      "game_versions": [
-        "26.3"
-      ],
-      "published": "2026-10-28T08:51:11.961809Z"
-    },
-    {
-      "version": "bukkit-2.6.27",
+      "version": "bukkit-2.6.28",
       "loaders": [
         "bukkit",
         "folia",
@@ -370,54 +280,84 @@
         "spigot"
       ],
       "game_versions": [
-        "26.1.2",
         "26.2",
+        "26.3",
+        "26.4"
+      ],
+      "published": "2026-12-12T17:45:06.161266Z"
+    },
+    {
+      "version": "fabric-2.6.28+26.3",
+      "loaders": [
+        "fabric"
+      ],
+      "game_versions": [
         "26.3"
       ],
-      "published": "2026-10-28T08:50:12.069441Z"
+      "published": "2026-12-12T17:44:20.594850Z"
     },
     {
-      "version": "fabric-2.6.27+26.2",
+      "version": "neoforge-2.6.28+26.3",
+      "loaders": [
+        "neoforge"
+      ],
+      "game_versions": [
+        "26.3"
+      ],
+      "published": "2026-12-12T17:43:13.908902Z"
+    },
+    {
+      "version": "forge-2.6.28+26.3",
+      "loaders": [
+        "forge"
+      ],
+      "game_versions": [
+        "26.3"
+      ],
+      "published": "2026-12-12T17:42:16.156077Z"
+    },
+    {
+      "version": "quilt-2.6.28+26.3",
+      "loaders": [
+        "quilt"
+      ],
+      "game_versions": [
+        "26.3"
+      ],
+      "published": "2026-12-12T17:41:18.828052Z"
+    },
+    {
+      "version": "fabric-2.6.28+26.2",
       "loaders": [
         "fabric"
       ],
       "game_versions": [
         "26.2"
       ],
-      "published": "2026-10-28T08:48:41.080771Z"
+      "published": "2026-12-12T17:40:37.535041Z"
     },
     {
-      "version": "neoforge-2.6.27+26.2",
+      "version": "neoforge-2.6.28+26.2",
       "loaders": [
         "neoforge"
       ],
       "game_versions": [
         "26.2"
       ],
-      "published": "2026-10-28T08:47:32.246871Z"
+      "published": "2026-12-12T17:39:31.848716Z"
     },
     {
-      "version": "forge-2.6.27+26.2",
+      "version": "forge-2.6.28+26.2",
       "loaders": [
         "forge"
       ],
       "game_versions": [
         "26.2"
       ],
-      "published": "2026-10-28T08:46:28.739131Z"
+      "published": "2026-12-12T17:38:36.052590Z"
     },
     {
-      "version": "quilt-2.6.27+26.2",
-      "loaders": [
-        "quilt"
-      ],
-      "game_versions": [
-        "26.2"
-      ],
-      "published": "2026-10-28T08:45:27.722440Z"
-    },
-    {
-      "version": "fabric-2.6.27+26.1.2",
+      "version": "fabric-2.6.28+26.1.2",
       "loaders": [
         "fabric"
       ],
@@ -426,10 +366,10 @@
         "26.1.1",
         "26.1.2"
       ],
-      "published": "2026-10-28T08:44:32.424073Z"
+      "published": "2026-12-12T17:37:40.599305Z"
     },
     {
-      "version": "neoforge-2.6.27+26.1.2",
+      "version": "neoforge-2.6.28+26.1.2",
       "loaders": [
         "neoforge"
       ],
@@ -438,10 +378,10 @@
         "26.1.1",
         "26.1.2"
       ],
-      "published": "2026-10-28T08:43:23.931200Z"
+      "published": "2026-12-12T17:36:38.182769Z"
     },
     {
-      "version": "forge-2.6.27+26.1.2",
+      "version": "forge-2.6.28+26.1.2",
       "loaders": [
         "forge"
       ],
@@ -450,10 +390,10 @@
         "26.1.1",
         "26.1.2"
       ],
-      "published": "2026-10-28T08:42:21.536379Z"
+      "published": "2026-12-12T17:35:42.224350Z"
     },
     {
-      "version": "quilt-2.6.27+26.1.2",
+      "version": "quilt-2.6.28+26.1.2",
       "loaders": [
         "quilt"
       ],
@@ -462,197 +402,259 @@
         "26.1.1",
         "26.1.2"
       ],
-      "published": "2026-10-28T08:41:18.941214Z"
+      "published": "2026-12-12T17:34:42.109813Z"
     },
     {
-      "version": "fabric-1.21.11-2.6.27",
+      "version": "fabric-1.21.11-2.6.28",
       "loaders": [
         "fabric"
       ],
       "game_versions": [
         "1.21.11"
       ],
-      "published": "2026-10-28T08:40:21.614568Z"
+      "published": "2026-12-12T17:33:58.523014Z"
     },
     {
-      "version": "neoforge-1.21.11-2.6.27",
+      "version": "neoforge-1.21.11-2.6.28",
       "loaders": [
         "neoforge"
       ],
       "game_versions": [
         "1.21.11"
       ],
-      "published": "2026-10-28T08:39:03.500518Z"
+      "published": "2026-12-12T17:32:47.981600Z"
     },
     {
-      "version": "forge-1.21.11-2.6.27",
+      "version": "forge-1.21.11-2.6.28",
       "loaders": [
         "forge"
       ],
       "game_versions": [
         "1.21.11"
       ],
-      "published": "2026-10-28T08:37:58.083863Z"
+      "published": "2026-12-12T17:31:47.600030Z"
     },
     {
-      "version": "quilt-1.21.11-2.6.27",
+      "version": "quilt-1.21.11-2.6.28",
       "loaders": [
         "quilt"
       ],
       "game_versions": [
         "1.21.11"
       ],
-      "published": "2026-10-28T08:36:53.791077Z"
+      "published": "2026-12-12T17:30:48.773160Z"
     },
     {
-      "version": "fabric-1.21.10-2.6.27",
+      "version": "fabric-1.21.10-2.6.28",
       "loaders": [
         "fabric"
       ],
       "game_versions": [
         "1.21.10"
       ],
-      "published": "2026-10-28T08:36:00.760413Z"
+      "published": "2026-12-12T17:29:55.632604Z"
     },
     {
-      "version": "neoforge-1.21.10-2.6.27",
+      "version": "neoforge-1.21.10-2.6.28",
       "loaders": [
         "neoforge"
       ],
       "game_versions": [
         "1.21.10"
       ],
-      "published": "2026-10-28T08:34:47.802653Z"
+      "published": "2026-12-12T17:28:43.870864Z"
     },
     {
-      "version": "forge-1.21.10-2.6.27",
+      "version": "forge-1.21.10-2.6.28",
       "loaders": [
         "forge"
       ],
       "game_versions": [
         "1.21.10"
       ],
-      "published": "2026-10-28T08:33:44.385111Z"
+      "published": "2026-12-12T17:27:41.815992Z"
     },
     {
-      "version": "quilt-1.21.10-2.6.27",
+      "version": "quilt-1.21.10-2.6.28",
       "loaders": [
         "quilt"
       ],
       "game_versions": [
         "1.21.10"
       ],
-      "published": "2026-10-28T08:32:38.853039Z"
+      "published": "2026-12-12T17:26:42.027265Z"
     },
     {
-      "version": "fabric-1.21.8-2.6.27",
+      "version": "fabric-1.21.8-2.6.28",
       "loaders": [
         "fabric"
       ],
       "game_versions": [
         "1.21.8"
       ],
-      "published": "2026-10-28T08:31:47.035671Z"
+      "published": "2026-12-12T17:25:50.429639Z"
     },
     {
-      "version": "neoforge-1.21.8-2.6.27",
+      "version": "neoforge-1.21.8-2.6.28",
       "loaders": [
         "neoforge"
       ],
       "game_versions": [
         "1.21.8"
       ],
-      "published": "2026-10-28T08:30:31.942412Z"
+      "published": "2026-12-12T17:24:36.971607Z"
     },
     {
-      "version": "forge-1.21.8-2.6.27",
+      "version": "forge-1.21.8-2.6.28",
       "loaders": [
         "forge"
       ],
       "game_versions": [
         "1.21.8"
       ],
-      "published": "2026-10-28T08:29:27.698681Z"
+      "published": "2026-12-12T17:23:35.316369Z"
     },
     {
-      "version": "quilt-1.21.8-2.6.27",
+      "version": "quilt-1.21.8-2.6.28",
       "loaders": [
         "quilt"
       ],
       "game_versions": [
         "1.21.8"
       ],
-      "published": "2026-10-28T08:28:23.041740Z"
+      "published": "2026-12-12T17:22:36.443486Z"
     },
     {
-      "version": "fabric-1.21.5-2.6.27",
+      "version": "fabric-1.21.5-2.6.28",
       "loaders": [
         "fabric"
       ],
       "game_versions": [
         "1.21.5"
       ],
-      "published": "2026-10-28T08:27:27.909819Z"
+      "published": "2026-12-12T17:21:51.136153Z"
     },
     {
-      "version": "neoforge-1.21.5-2.6.27",
+      "version": "neoforge-1.21.5-2.6.28",
       "loaders": [
         "neoforge"
       ],
       "game_versions": [
         "1.21.5"
       ],
-      "published": "2026-10-28T08:26:06.867952Z"
+      "published": "2026-12-12T17:20:40.529416Z"
     },
     {
-      "version": "forge-1.21.5-2.6.27",
+      "version": "forge-1.21.5-2.6.28",
       "loaders": [
         "forge"
       ],
       "game_versions": [
         "1.21.5"
       ],
-      "published": "2026-10-28T08:24:58.336271Z"
+      "published": "2026-12-12T17:19:39.228078Z"
     },
     {
-      "version": "quilt-1.21.5-2.6.27",
+      "version": "quilt-1.21.5-2.6.28",
       "loaders": [
         "quilt"
       ],
       "game_versions": [
         "1.21.5"
       ],
-      "published": "2026-10-28T08:23:49.830169Z"
+      "published": "2026-12-12T17:18:43.099218Z"
     },
     {
-      "version": "fabric-1.21.4-2.6.27",
+      "version": "fabric-1.21.4-2.6.28",
       "loaders": [
         "fabric"
       ],
       "game_versions": [
         "1.21.4"
       ],
-      "published": "2026-10-28T08:22:48.891476Z"
+      "published": "2026-12-12T17:17:58.832832Z"
     },
     {
-      "version": "neoforge-1.21.4-2.6.27",
+      "version": "neoforge-1.21.4-2.6.28",
       "loaders": [
         "neoforge"
       ],
       "game_versions": [
         "1.21.4"
       ],
-      "published": "2026-10-28T08:21:28.037610Z"
+      "published": "2026-12-12T17:16:51.382894Z"
     },
     {
-      "version": "forge-1.21.4-2.6.27",
+      "version": "forge-1.21.4-2.6.28",
       "loaders": [
         "forge"
       ],
       "game_versions": [
         "1.21.4"
       ],
-      "published": "2026-10-28T08:20:13.711793Z"
+      "published": "2026-12-12T17:15:46.934423Z"
+    },
+    {
+      "version": "quilt-1.21.4-2.6.28",
+      "loaders": [
+        "quilt"
+      ],
+      "game_versions": [
+        "1.21.4"
+      ],
+      "published": "2026-12-12T17:14:47.906578Z"
+    },
+    {
+      "version": "fabric-1.21.1-2.6.28",
+      "loaders": [
+        "fabric"
+      ],
+      "game_versions": [
+        "1.21",
+        "1.21.1"
+      ],
+      "published": "2026-12-12T17:13:58.808138Z"
+    },
+    {
+      "version": "neoforge-1.21.1-2.6.28",
+      "loaders": [
+        "neoforge"
+      ],
+      "game_versions": [
+        "1.21",
+        "1.21.1"
+      ],
+      "published": "2026-12-12T17:12:52.857301Z"
+    },
+    {
+      "version": "forge-1.21.1-2.6.28",
+      "loaders": [
+        "forge"
+      ],
+      "game_versions": [
+        "1.21.1"
+      ],
+      "published": "2026-12-12T17:11:56.166020Z"
+    },
+    {
+      "version": "quilt-1.21.1-2.6.28",
+      "loaders": [
+        "quilt"
+      ],
+      "game_versions": [
+        "1.21.1"
+      ],
+      "published": "2026-12-12T17:11:00.684095Z"
+    },
+    {
+      "version": "fabric-1.20.1-2.6.28",
+      "loaders": [
+        "fabric"
+      ],
+      "game_versions": [
+        "1.20.1"
+      ],
+      "published": "2026-12-12T17:10:10.479208Z"
     }
   ]
 }
