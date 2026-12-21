@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-14T20:56:20Z",
+  "generated_at": "2026-12-21T11:51:37Z",
   "range": {
     "min": "1.8",
     "max": "26.3",
@@ -12,7 +12,7 @@
     "legacy_fabric": "https://meta.legacyfabric.net/v2",
     "forge": "https://maven.minecraftforge.net/net/minecraftforge/forge/maven-metadata.xml"
   },
-  "latest_release_in_manifest": "26.4",
+  "latest_release_in_manifest": "26.4.1",
   "versions": [
     {
       "minecraft": "1.8",
@@ -1114,7 +1114,7 @@
       "loaders": {
         "forge": {
           "available": true,
-          "version": "1.20.1-47.4.28",
+          "version": "1.20.1-47.4.32",
           "channel": "recommended"
         },
         "fabric": {
@@ -1223,7 +1223,7 @@
       "loaders": {
         "forge": {
           "available": true,
-          "version": "1.20.6-50.2.14",
+          "version": "1.20.6-50.2.17",
           "channel": "recommended"
         },
         "fabric": {
@@ -1267,7 +1267,7 @@
       "loaders": {
         "forge": {
           "available": true,
-          "version": "1.21.1-52.1.20",
+          "version": "1.21.1-52.1.22",
           "channel": "recommended"
         },
         "fabric": {
@@ -1486,7 +1486,7 @@
       "loaders": {
         "forge": {
           "available": true,
-          "version": "1.21.11-61.2.4",
+          "version": "1.21.11-61.2.6",
           "channel": "recommended"
         },
         "fabric": {
@@ -1552,7 +1552,7 @@
       "loaders": {
         "forge": {
           "available": true,
-          "version": "26.1.2-64.1.7",
+          "version": "26.1.2-64.1.8",
           "channel": "recommended"
         },
         "fabric": {
@@ -1574,7 +1574,7 @@
       "loaders": {
         "forge": {
           "available": true,
-          "version": "26.2-65.1.9",
+          "version": "26.2-65.1.10",
           "channel": "recommended"
         },
         "fabric": {
@@ -1596,14 +1596,14 @@
       "loaders": {
         "forge": {
           "available": true,
-          "version": "26.3-66.1.12",
+          "version": "26.3-66.1.13",
           "channel": "recommended"
         },
         "fabric": {
           "available": true,
           "flavor": "fabric",
           "loader": "0.20.1",
-          "fabric_api": "0.169.4+26.3",
+          "fabric_api": "0.170.0+26.3",
           "note": null
         }
       }

@@ -9,7 +9,7 @@ Mojang/Fabric/Legacy Fabric/Forge metadata) and `versions/build-status.json` (CI
   This is *not* support.
 * **N/A** - no loader build exists upstream for this Minecraft version.
 
-Matrix generated at 2026-12-14T20:56:20Z; latest release in Mojang manifest: `26.4`.
+Matrix generated at 2026-12-21T11:51:37Z; latest release in Mojang manifest: `26.4.1`.
 
 | Minecraft | Java | Forge | Fabric / Legacy Fabric | Forge version | Fabric loader |
 |---|---|---|---|---|---|
@@ -65,14 +65,14 @@ Matrix generated at 2026-12-14T20:56:20Z; latest release in Mojang manifest: `26
 | 1.19.3 | 17 | PASS | PASS | 1.19.3-44.1.0 | 0.20.1 |
 | 1.19.4 | 17 | PASS | PASS | 1.19.4-45.4.0 | 0.20.1 |
 | 1.20 | 17 | PASS | PASS | 1.20-46.0.14 | 0.20.1 |
-| 1.20.1 | 17 | PASS | PASS | 1.20.1-47.4.28 | 0.20.1 |
+| 1.20.1 | 17 | PASS | PASS | 1.20.1-47.4.32 | 0.20.1 |
 | 1.20.2 | 17 | PASS | PASS | 1.20.2-48.1.0 | 0.20.1 |
 | 1.20.3 | 17 | PASS | PASS | 1.20.3-49.0.2 | 0.20.1 |
 | 1.20.4 | 17 | PASS | PASS | 1.20.4-49.2.13 | 0.20.1 |
 | 1.20.5 | 21 | N/A | PASS | - | 0.20.1 |
-| 1.20.6 | 21 | PASS | PASS | 1.20.6-50.2.14 | 0.20.1 |
+| 1.20.6 | 21 | PASS | PASS | 1.20.6-50.2.17 | 0.20.1 |
 | 1.21 | 21 | PASS | PASS | 1.21-51.0.33 | 0.20.1 |
-| 1.21.1 | 21 | PASS | PASS | 1.21.1-52.1.20 | 0.20.1 |
+| 1.21.1 | 21 | PASS | PASS | 1.21.1-52.1.22 | 0.20.1 |
 | 1.21.2 | 21 | N/A | PASS | - | 0.20.1 |
 | 1.21.3 | 21 | PASS | PASS | 1.21.3-53.1.16 | 0.20.1 |
 | 1.21.4 | 21 | PASS | PASS | 1.21.4-54.1.22 | 0.20.1 |
@@ -82,12 +82,12 @@ Matrix generated at 2026-12-14T20:56:20Z; latest release in Mojang manifest: `26
 | 1.21.8 | 21 | PASS | PASS | 1.21.8-58.1.26 | 0.20.1 |
 | 1.21.9 | 21 | PASS | PASS | 1.21.9-59.0.5 | 0.20.1 |
 | 1.21.10 | 21 | PASS | PASS | 1.21.10-60.1.18 | 0.20.1 |
-| 1.21.11 | 21 | PASS | PASS | 1.21.11-61.2.4 | 0.20.1 |
+| 1.21.11 | 21 | PASS | PASS | 1.21.11-61.2.6 | 0.20.1 |
 | 26.1 | 25 | PASS | PASS | 26.1-62.0.9 | 0.20.1 |
 | 26.1.1 | 25 | PASS | PASS | 26.1.1-63.0.2 | 0.20.1 |
-| 26.1.2 | 25 | PASS | PASS | 26.1.2-64.1.7 | 0.20.1 |
-| 26.2 | 25 | PASS | PASS | 26.2-65.1.9 | 0.20.1 |
-| 26.3 | 25 | PASS | PASS | 26.3-66.1.12 | 0.20.1 |
+| 26.1.2 | 25 | PASS | PASS | 26.1.2-64.1.8 | 0.20.1 |
+| 26.2 | 25 | PASS | PASS | 26.2-65.1.10 | 0.20.1 |
+| 26.3 | 25 | PASS | PASS | 26.3-66.1.13 | 0.20.1 |
 
 **102** Minecraft/loader combinations currently pass CI.
 
