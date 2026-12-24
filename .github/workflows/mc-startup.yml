@@ -142,7 +142,8 @@ jobs:
           PY
           cp run/options.txt evidence/upgrade-input.txt
           # --command joins/reparses argv, losing shell quotes around multi-word values.
-          printf '\nhmc.jvmargs=-Djava.awt.headless=true -Dmcvoice.smoke.upgrade=true -Xmx3G\nhmc.gameargs=--quickPlaySingleplayer mcvoice-smoke\n' >> HeadlessMC/config.properties
+          sed -i '/^hmc\.jvmargs=/s/$/ -Dmcvoice.smoke.upgrade=true/' HeadlessMC/config.properties
+          printf '\nhmc.gameargs=--quickPlaySingleplayer mcvoice-smoke\n' >> HeadlessMC/config.properties
           timeout 600 xvfb-run -a java -Dhmc.check.xvfb=true -jar hmc.jar --command launch "$HMC_VERSION"
           test -f run/smoke-upgrade.pass
           cp run/logs/latest.log evidence/upgrade.log
