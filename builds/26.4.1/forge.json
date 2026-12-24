@@ -1,1 +1,1 @@
-{"minecraft": "26.4.1", "loader": "forge", "status": "pass", "run": "https://github.com/RavoxX/MCVoice/actions/runs/51615642849", "commit": "00fa2ec44ffc59790984285eea2f9e969b25bb3f", "jar": "mcvoice-0.1.18-mc26.4.1-forge.jar"}
+{"minecraft": "26.4.1", "loader": "forge", "status": "pass", "run": "https://github.com/RavoxX/MCVoice/actions/runs/51619754765", "commit": "eb6a63a9e8e1be85adbaac2b29c733e8a21353ed", "jar": "mcvoice-0.1.18-mc26.4.1-forge.jar", "maven": "published", "maven_sha256": "a30bc41f4dc96fc070ad6dd92ac95f3175af765bb60a113d3063b1905af6d015"}

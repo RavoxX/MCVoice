@@ -1,3 +1,5 @@
+Downloading https://services.gradle.org/distributions/gradle-9.8.0-bin.zip
+..............10%..............20%...............30%..............40%...............50%..............60%...............70%..............80%...............90%..............100%
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
 
@@ -20,6 +22,19 @@ Minecraft Mavenizer 0.5.21 by Forge Development LLC
 Processing Minecraft dependency: net.minecraftforge:forge:26.4.1-68.0.2
 Using Mappings: official-26.4.1
 Processing Minecraft Forge (userdev): 26.4.1-68.0.2
+  Cache miss!
+  java.lang.Exception: Cache miss! Stacktrace for Information Only
+  	at net.minecraftforge.mcmaven.impl.Mavenizer.assertNotCacheOnly(Mavenizer.java:60)
+  	at net.minecraftforge.mcmaven.impl.cache.MavenCache.download(MavenCache.java:271)
+  	at net.minecraftforge.mcmaven.impl.cache.MavenCache.download(MavenCache.java:101)
+  	at net.minecraftforge.mcmaven.impl.repo.forge.Patcher.<init>(Patcher.java:94)
+  	at net.minecraftforge.mcmaven.impl.repo.forge.ForgeRepo.processV3(ForgeRepo.java:257)
+  	at net.minecraftforge.mcmaven.impl.repo.forge.ForgeRepo.process(ForgeRepo.java:144)
+  	at net.minecraftforge.mcmaven.impl.MinecraftMaven.createForge(MinecraftMaven.java:240)
+  	at net.minecraftforge.mcmaven.impl.MinecraftMaven.run(MinecraftMaven.java:119)
+  	at net.minecraftforge.mcmaven.cli.MavenTask.run(MavenTask.java:218)
+  	at net.minecraftforge.mcmaven.cli.Main.run(Main.java:70)
+  	at net.minecraftforge.mcmaven.cli.Main.main(Main.java:23)
 Mappings Zip
   srg2names[official-26.4.1][Empty]
 Mappings POM
@@ -32,7 +47,6 @@ Client Extra
 Client Maven POM
   pom[client-extra]
 Sources
-  listLibraries
   download[26.4.1][server]
   extractServer
   stripServer
@@ -40,6 +54,7 @@ Sources
   merge
   modifyAccess
   stripSides
+  listLibraries
   decompile
   patch
   patch[forge]
@@ -47,16 +62,6 @@ Sources
   injectSources[forge]
   remap[forge][official-26.4.1][javadoc]
   remap[forge][official-26.4.1][javadoc][variants]
-Cache miss!
-java.lang.Exception: Cache miss! Stacktrace for Information Only
-	at net.minecraftforge.mcmaven.impl.Mavenizer.assertNotCacheOnly(Mavenizer.java:60)
-	at net.minecraftforge.mcmaven.impl.Mavenizer.checkCache(Mavenizer.java:94)
-	at net.minecraftforge.mcmaven.impl.MinecraftMaven.finalize(MinecraftMaven.java:416)
-	at net.minecraftforge.mcmaven.impl.MinecraftMaven.createForge(MinecraftMaven.java:241)
-	at net.minecraftforge.mcmaven.impl.MinecraftMaven.run(MinecraftMaven.java:119)
-	at net.minecraftforge.mcmaven.cli.MavenTask.run(MavenTask.java:218)
-	at net.minecraftforge.mcmaven.cli.Main.run(Main.java:70)
-	at net.minecraftforge.mcmaven.cli.Main.main(Main.java:23)
 Classes
   recompile[forge][official-26.4.1]
   injectData[forge][official-26.4.1]
@@ -66,7 +71,7 @@ Maven POM
 Metadata
   metadata[forge]
   metadata[forge][variants]
-Minecraft Maven has finished, took 0:01.292
+Minecraft Maven has finished, took 2:52.670
 
 > Task :compileJava
 Note: /home/runner/work/MCVoice/MCVoice/client/core/src/main/java/dev/mcvoice/client/core/ReleaseChecker.java uses or overrides a deprecated API.
@@ -131,11 +136,11 @@ This message will not display again until ForgeGradle 7.1 or the below file is
 deleted:
 /home/runner/.gradle/caches/minecraftforge/forgegradle/messages/7_0_WELCOME_1
 --- End of Message ---
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798126455268.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798128160254.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/MCVoice/MCVoice/minecraft/forge/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 19s
+BUILD SUCCESSFUL in 3m 24s
 4 actionable tasks: 4 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.0/userguide/configuration_cache_enabling.html
 valid: mcvoice-0.1.18-mc26.4.1-forge.jar (424 classes, 19 platform classes, metadata ['META-INF/mods.toml'])

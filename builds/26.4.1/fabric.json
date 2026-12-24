@@ -1,1 +1,1 @@
-{"minecraft": "26.4.1", "loader": "fabric", "status": "pass", "run": "https://github.com/RavoxX/MCVoice/actions/runs/51615642849", "commit": "00fa2ec44ffc59790984285eea2f9e969b25bb3f", "jar": "mcvoice-0.1.18-mc26.4.1-fabric.jar"}
+{"minecraft": "26.4.1", "loader": "fabric", "status": "pass", "run": "https://github.com/RavoxX/MCVoice/actions/runs/51619754765", "commit": "eb6a63a9e8e1be85adbaac2b29c733e8a21353ed", "jar": "mcvoice-0.1.18-mc26.4.1-fabric.jar", "maven": "published", "maven_sha256": "fa71e96208ae46e2babca1f3ae4c9614be3d3544bec529f3590f3d6cbdfbed44"}
