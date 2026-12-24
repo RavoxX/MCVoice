@@ -68,6 +68,11 @@ jobs:
           set -euo pipefail
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y xvfb xdotool x11-utils imagemagick libgl1-mesa-dri libvulkan1 mesa-vulkan-drivers
           mkdir -p HeadlessMC
+          # Minecraft 26.4 skips Mesa's CPU Vulkan device unless explicitly allowed.
+          graphics=""
+          if [ "$MC" = 26.4.1 ]; then
+            graphics="-Drenderpearl.vulkan.allowcpudevice=true"
+          fi
           cat > HeadlessMC/config.properties <<EOF
           hmc.java.versions=$JAVA_HOME/bin/java
           hmc.gamedir=$PWD/run
@@ -75,7 +80,7 @@ jobs:
           hmc.offline=true
           hmc.rethrow.launch.exceptions=true
           hmc.exit.on.failed.command=true
-          hmc.jvmargs=-Djava.awt.headless=true -Xmx3G
+          hmc.jvmargs=-Djava.awt.headless=true -Xmx3G $graphics
           EOF
           curl -fsSL https://github.com/3arthqu4ke/headlessmc/releases/download/2.10.0/headlessmc-launcher-2.10.0.jar -o hmc.jar
           if [ ! -f "$HOME/.minecraft/versions/$MC/$MC.json" ]; then
@@ -94,10 +99,6 @@ jobs:
           fi
           echo "HMC_VERSION=$installed" >> "$GITHUB_ENV"
           printf 'onboardAccessibility:false\npauseOnLostFocus:false\nmaxFps:60\n' > run/options.txt
-          # 26.4 defaults to Vulkan. Use Mesa OpenGL on Xvfb's software display.
-          if [ "$MC" = 26.4.1 ]; then
-            printf 'preferredGraphicsBackend:"opengl"\n' >> run/options.txt
-          fi
           # Capture the browser request without opening an actual browser in CI.
           printf '#!/bin/sh\nset -eu\nprintf "%%s\\n" "$1" >> "$MCVOICE_BROWSER_LOG"\n' > browser-stub/xdg-open
           chmod 700 browser-stub/xdg-open
