@@ -11,8 +11,17 @@
         "fabric": [
           {
             "minecraft": {
-              "min": "26.1",
+              "min": "26.4",
               "max": "26.4.1"
+            },
+            "buildgen": "unobf",
+            "gradle": "9.9.0",
+            "plugin_version": "1.20.2"
+          },
+          {
+            "minecraft": {
+              "min": "26.1",
+              "max": "26.3"
             },
             "buildgen": "unobf",
             "gradle": "9.8.0",
