@@ -102,6 +102,10 @@ jobs:
           fi
           echo "HMC_VERSION=$installed" >> "$GITHUB_ENV"
           printf 'onboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:2\nsimulationDistance:5\nmaxFps:60\n' > run/options.txt
+          # 26.4 defaults to Vulkan. Use Mesa OpenGL on Xvfb's software display.
+          if [ "$MC" = 26.4.1 ]; then
+            printf 'preferredGraphicsBackend:"opengl"\n' >> run/options.txt
+          fi
       - name: Fresh options - main menu, world creation, mouse focus, shutdown
         env:
           LOADER: ${{ matrix.loader }}
