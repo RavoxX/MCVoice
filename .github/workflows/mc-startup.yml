@@ -1,5 +1,5 @@
 name: mc-startup
-run-name: "${{ inputs.native_ui && 'mc-ui 26.2 + 26.3' || 'mc-startup 26.3' }}"
+run-name: "${{ inputs.native_ui && 'mc-ui 26.2 + 26.3 + 26.4.1' || format('mc-startup {0}', inputs.minecraft) }}"
 
 # The pinned mc-runtime-test mod has no 26.3 build. Use its pinned launcher
 # with our own test-only mod, against the production jars for both loaders.
@@ -9,7 +9,12 @@ on:
       version:
         description: Mod version for these non-publishing test builds
         required: false
-        default: "0.1.17"
+        default: "0.1.18"
+      minecraft:
+        description: Minecraft version for startup and world tests
+        type: choice
+        options: ["26.3", "26.4.1"]
+        default: "26.3"
       native_ui:
         description: Test native update-menu clicks and HUD corner resizing on 26.2 and 26.3
         type: boolean
@@ -28,6 +33,7 @@ jobs:
       matrix:
         loader: [fabric, forge]
     env:
+      MC: ${{ inputs.minecraft }}
       MOD_VERSION: ${{ inputs.version || '0.1.6' }}
     steps:
       - uses: actions/checkout@v5
@@ -43,11 +49,11 @@ jobs:
           LOADER: ${{ matrix.loader }}
         run: |
           set -euo pipefail
-          python3 tools/port-version/port.py 26.3
+          python3 tools/port-version/port.py ${MC}
           echo "apply from: '../../tools/mc-smoke/startup/build.gradle'" >> "minecraft/$LOADER/build.gradle"
           (cd "minecraft/$LOADER" && ./gradlew build startupSmokeJar --no-daemon -Pmod_version="$MOD_VERSION")
-          jar="minecraft/$LOADER/build/libs/mcvoice-$MOD_VERSION-mc26.3-$LOADER.jar"
-          python3 tools/port-version/validate_jar.py "$jar" --loader "$LOADER" --minecraft 26.3 --java 25
+          jar="minecraft/$LOADER/build/libs/mcvoice-$MOD_VERSION-mc${MC}-$LOADER.jar"
+          python3 tools/port-version/validate_jar.py "$jar" --loader "$LOADER" --minecraft ${MC} --java 25
           # No test classes may enter the published jar.
           unzip -Z1 "$jar" > jar-entries.txt
           if grep -q '^dev/mcvoice/smoke/' jar-entries.txt; then exit 1; fi
@@ -61,7 +67,7 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: ~/.minecraft
-          key: startup-26.3-${{ matrix.loader }}-hmc-2.10.0
+          key: startup-${{ inputs.minecraft }}-${{ matrix.loader }}-hmc-2.10.0
       - name: Install pinned launcher and exact build loader
         env:
           LOADER: ${{ matrix.loader }}
@@ -80,19 +86,19 @@ jobs:
           EOF
           curl -fsSL https://github.com/3arthqu4ke/headlessmc/releases/download/2.10.0/headlessmc-launcher-2.10.0.jar -o hmc.jar
           # HeadlessMC prompts before downloading an already cached version.
-          if [ ! -f "$HOME/.minecraft/versions/26.3/26.3.json" ]; then
-            timeout 300 java -jar hmc.jar --command download 26.3
+          if [ ! -f "$HOME/.minecraft/versions/${MC}/${MC}.json" ]; then
+            timeout 300 java -jar hmc.jar --command download ${MC}
           fi
           if [ "$LOADER" = fabric ]; then
             uid=$(sed -n 's/^fabric_loader=//p' minecraft/fabric/gradle.properties)
-            installed="fabric-loader-$uid-26.3"
+            installed="fabric-loader-$uid-${MC}"
           else
-            uid=$(sed -n 's/^forge_version=26\.3-//p' minecraft/forge/gradle.properties)
-            installed="26.3-forge-$uid"
+            uid=$(sed -n 's/^forge_version=[0-9.]*-//p' minecraft/forge/gradle.properties)
+            installed="${MC}-forge-$uid"
           fi
           [[ "$uid" =~ ^[0-9]+(\.[0-9]+)+$ ]]
           if [ ! -f "$HOME/.minecraft/versions/$installed/$installed.json" ]; then
-            timeout 300 java -jar hmc.jar --command "$LOADER" 26.3 --uid "$uid"
+            timeout 300 java -jar hmc.jar --command "$LOADER" ${MC} --uid "$uid"
           fi
           echo "HMC_VERSION=$installed" >> "$GITHUB_ENV"
           printf 'onboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:2\nsimulationDistance:5\nmaxFps:60\n' > run/options.txt
@@ -106,7 +112,7 @@ jobs:
           test -f run/smoke-fresh.pass
           cp run/logs/latest.log evidence/fresh.log
           cp run/options.txt evidence/fresh-options.txt
-          python3 tools/mc-smoke/check_log.py evidence/fresh.log 26.3 "$LOADER"
+          python3 tools/mc-smoke/check_log.py evidence/fresh.log ${MC} "$LOADER"
       - name: Upgrade options - invalid keys, preserved bindings and Quick Play on launch
         env:
           LOADER: ${{ matrix.loader }}
@@ -136,7 +142,7 @@ jobs:
           test -f run/smoke-upgrade.pass
           cp run/logs/latest.log evidence/upgrade.log
           cp run/options.txt evidence/upgrade-output.txt
-          python3 tools/mc-smoke/check_log.py evidence/upgrade.log 26.3 "$LOADER"
+          python3 tools/mc-smoke/check_log.py evidence/upgrade.log ${MC} "$LOADER"
           python3 - <<'PY'
           import os
           from pathlib import Path
@@ -147,11 +153,11 @@ jobs:
           assert options['key_key.mcvoice.push_to_talk'] == 'key.keyboard.p' + (':CONTROL' if forge else '')
           assert options['key_key.mcvoice.whisper'] == 'key.mouse.4' + (':ALT' if forge else '')
           PY
-          printf '26.3 %s: fresh main menu/world and upgrade Quick Play PASS\n' "$LOADER" >> "$GITHUB_STEP_SUMMARY"
+          printf '%s %s: fresh main menu/world and upgrade Quick Play PASS\n' "$MC" "$LOADER" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v5
         if: always()
         with:
-          name: startup-26.3-${{ matrix.loader }}
+          name: startup-${{ inputs.minecraft }}-${{ matrix.loader }}
           path: |
             evidence/
             run/logs/

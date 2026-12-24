@@ -37,7 +37,11 @@ public final class McScreen extends Screen {
     }
 
     @Override
-    //#if MC >= 26.1
+    //#if MC >= 26.4
+    public void extractRenderState(GuiGraphicsExtractor g) {
+        int mouseX = g.mouseX(), mouseY = g.mouseY();
+        float partialTicks = g.partialTicks();
+    //#elif MC >= 26.1
     public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTicks) {
     //#elif MC >= 1.20
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTicks) {

@@ -295,6 +295,8 @@ git show FETCH_HEAD:<path>`).
 
 ## Current state and next work (keep this section updated)
 
+* 26.4.1 port in validation. Java 25, resource format 104. Only CI-validated jars count as supported.
+
 * **0.1.17 client UI released:** source `db027280` (PR #28/#29) adds quiet
   speaker/locally muted speaker nametag states, HUD corner resizing, centred
   name text and validated OS browser launch requests off the game thread.

@@ -5,10 +5,19 @@
       "id": "mojang",
       "minecraft": {
         "min": "1.14.4",
-        "max": "26.3"
+        "max": "26.4.1"
       },
       "loaders": {
         "fabric": [
+          {
+            "minecraft": {
+              "min": "26.4",
+              "max": "26.4.1"
+            },
+            "buildgen": "unobf",
+            "gradle": "9.9.0",
+            "plugin_version": "1.20.2"
+          },
           {
             "minecraft": {
               "min": "26.1",
@@ -96,7 +105,7 @@
           {
             "minecraft": {
               "min": "26.1",
-              "max": "26.3"
+              "max": "26.4.1"
             },
             "buildgen": "unobf",
             "gradle": "9.8.0",

@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-21T11:51:37Z",
+  "generated_at": "2026-12-24T15:25:00Z",
   "range": {
     "min": "1.8",
-    "max": "26.3",
+    "max": "26.4.1",
     "max_is_released": true
   },
   "sources": {
@@ -1604,6 +1604,50 @@
           "flavor": "fabric",
           "loader": "0.20.1",
           "fabric_api": "0.170.0+26.3",
+          "note": null
+        }
+      }
+    },
+    {
+      "minecraft": "26.4",
+      "release_time": "2026-12-08T09:55:40+00:00",
+      "java": 25,
+      "java_component": "java-runtime-epsilon",
+      "build_jdk": 25,
+      "branch": "mc/26.4",
+      "loaders": {
+        "forge": {
+          "available": true,
+          "version": "26.4-67.0.8",
+          "channel": "latest"
+        },
+        "fabric": {
+          "available": true,
+          "flavor": "fabric",
+          "loader": "0.20.1",
+          "fabric_api": "0.169.4+26.4",
+          "note": null
+        }
+      }
+    },
+    {
+      "minecraft": "26.4.1",
+      "release_time": "2026-12-17T14:36:40+00:00",
+      "java": 25,
+      "java_component": "java-runtime-epsilon",
+      "build_jdk": 25,
+      "branch": "mc/26.4.1",
+      "loaders": {
+        "forge": {
+          "available": true,
+          "version": "26.4.1-68.0.2",
+          "channel": "latest"
+        },
+        "fabric": {
+          "available": true,
+          "flavor": "fabric",
+          "loader": "0.20.1",
+          "fabric_api": "0.170.1+26.4.1",
           "note": null
         }
       }

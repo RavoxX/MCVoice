@@ -1,7 +1,10 @@
 {
   "pack": {
     "description": "MCVoice resources",
-    //#if MC >= 26.3
+    //#if MC >= 26.4
+    "min_format": 104,
+    "max_format": 104
+    //#elif MC >= 26.3
     "min_format": [97, 1],
     "max_format": [97, 1]
     //#elif MC >= 26.2

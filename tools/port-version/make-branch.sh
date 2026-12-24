@@ -53,6 +53,7 @@ for mc in "${versions[@]}"; do
     cd "$wt"
     python3 tools/port-version/port.py "$mc" >/dev/null
     git add -A minecraft
+    git update-index --chmod=+x minecraft/*/gradlew
     if git diff --cached --quiet; then
       echo "$branch: up to date"
     else

@@ -44,6 +44,8 @@ and working Updates links without headless AWT. See
 
 ## Supported Minecraft versions
 
+Minecraft 26.4.1 support is being validated on Fabric and Forge.
+
 **[0.1.17](https://github.com/RavoxX/MCVoice/releases/tag/v0.1.17)** is published
 for all 62 supported Minecraft versions (102 validated jars and 102 byte-verified
 Maven jars). This is a client-only update; the public Rust backend remains
