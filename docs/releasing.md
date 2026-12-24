@@ -37,8 +37,8 @@ its bundled GitHub release: older Maven jars contain only metadata. The log
 checker ignores loader TRACE/DEBUG diagnostics, while MCVoice runtime stack
 traces, error records and HUD failures still fail the check.
 
-For Minecraft 26.3, dispatch `mc-startup.yml` instead: mc-runtime-test 4.5.1
-has no test mod for that version. The dedicated workflow tests both loaders
+For Minecraft 26.3 or 26.4.1, dispatch `mc-startup.yml` instead and select
+the exact Minecraft version. The dedicated workflow tests both loaders
 with fresh default keys, then reuses the generated world/configuration and
 launches Quick Play with saved invalid MCVoice keys and valid custom binds.
 See `docs/version-porting.md` for the checks and pinned dependencies. Its
@@ -46,9 +46,9 @@ test-only jar is never included in production or publication.
 
 For Updates buttons and HUD corner resizing, dispatch `mc-ui.yml`, or set
 `native_ui: true` in `mc-startup.yml`. This separate mode tests Fabric and Forge
-on both 26.2 and 26.3 through OS mouse events, captures screenshots and records a
+on 26.2, 26.3 and 26.4.1 through OS mouse events, captures screenshots and records a
 validated browser-launch request without opening a browser. It does not replace
-the default 26.3 startup/world tests. Production jars must contain no test-mod
+the separate startup/world tests. Production jars must contain no test-mod
 classes; compare their bytes with the eventual release assets.
 
 ## What the workflow does

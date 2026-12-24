@@ -1,6 +1,6 @@
 # Version porting
 
-MCVoice targets every stable Minecraft Java release from 1.8 to 26.3, with
+MCVoice targets every stable Minecraft Java release from 1.8 to 26.4.1, with
 Forge and Fabric where each loader exists (Legacy Fabric for older releases).
 A version and loader count as **supported only when CI builds and validates
 the production jar**. [`versions/supported.md`](../versions/supported.md) is
@@ -89,6 +89,13 @@ has self-tests.
 Unbound key mappings must use the input API's unknown-key value:
 `InputConstants.UNKNOWN.getValue()` in the modern Mojang adapter, or
 `GLFW.GLFW_KEY_UNKNOWN` in its older GLFW branch. Do not hard-code `-1`:
+Select Minecraft 26.4.1 in `mc-startup.yml` to test Java 25, Fabric Loader
+0.20.1 with Fabric API 0.170.1+26.4.1, and Forge 68.0.2. The screen extractor
+now provides mouse coordinates and partial ticks. Fabric HUD callbacks also
+take just the extractor. Chat clicks use scaled mouse coordinates and SDL
+button state. The startup harness supplies the new key-repeat flag for
+26.4.1 while keeping the three-argument constructor for 26.3.
+
 Minecraft 26.3 uses SDL input, and an invalid key value can reach
 `InputConstants.isKeyDown` when the game grabs the mouse, including automatic
 world entry during launch. In the official 26.3 client, `UNKNOWN` is keyboard
@@ -146,7 +153,7 @@ See [`versions/supported.md`](../versions/supported.md) (generated from CI resul
 |---|---|---|
 | `legacy` (MCP / Legacy Yarn names, LWJGL 2) | 1.8–1.12.2 | Forge on every Forge release; Legacy Fabric on 1.8–1.8.9, 1.9.4, 1.10.2, 1.11.2 and 1.12.2 (with Legacy Fabric API where it exists, mixins on 1.8.1–1.8.8) |
 | `mcp13` (MCP names, 1.13 API) | 1.13.2 | Forge |
-| `mojang` (official mappings) | 1.14.4–26.3 | Forge on every Forge release; Fabric where Fabric API exists for the exact version |
+| `mojang` (official mappings) | 1.14.4–26.4.1 | Forge on every Forge release; Fabric where Fabric API exists for the exact version |
 
 Not implemented yet, each listed with its reason in `supported.md`:
 

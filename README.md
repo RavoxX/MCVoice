@@ -39,15 +39,18 @@ and working Updates links without headless AWT. See
   backend; older backends retain explicitly selected legacy Open groups.
 * Two interchangeable backends, in **Rust** (Tokio/axum) and **Go**, that
   pass the same black-box conformance suite.
-* Minecraft **1.8 → 26.3** on Forge, Fabric and Legacy Fabric (gaps listed with reasons). Every
+* Minecraft **1.8 → 26.4.1** on Forge, Fabric and Legacy Fabric (gaps listed with reasons). Every
   supported jar is built and validated by CI (see below).
 
 ## Supported Minecraft versions
 
-Minecraft 26.4.1 support is being validated on Fabric and Forge.
+Minecraft **26.4.1** uses Java 25. [CI validated both jars](https://github.com/RavoxX/MCVoice/actions/runs/51615642849)
+with Fabric Loader 0.20.1 and Fabric API 0.170.1+26.4.1, or Forge 68.0.2.
+Choose the jar matching your loader and exact Minecraft version. Minecraft
+26.4 remains untested.
 
 **[0.1.17](https://github.com/RavoxX/MCVoice/releases/tag/v0.1.17)** is published
-for all 62 supported Minecraft versions (102 validated jars and 102 byte-verified
+for 62 Minecraft versions through 26.3 (102 validated jars and 102 byte-verified
 Maven jars). This is a client-only update; the public Rust backend remains
 0.1.16. See [the release evidence](docs/release-0.1.17.md).
 Fabric 26.3 requires Fabric Loader **0.20.1 or newer** and Fabric API.

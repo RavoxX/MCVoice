@@ -6,7 +6,7 @@ this file is about **how to work here**.
 
 ## What this is
 
-A proximity voice chat for Minecraft Java Edition (1.8 → 26.3) that needs **no
+A proximity voice chat for Minecraft Java Edition (1.8 → 26.4.1) that needs **no
 server plugin**:
 
 * **Backend** (`backend/rust`, `backend/go`): two interchangeable
@@ -61,7 +61,7 @@ regenerate the vectors.
 | `backend/rust` | Rust backend (Tokio/axum) |
 | `client/{common,network,audio,svc-compat,ui,core}` | Java 8 client core (Gradle 8.14 wrapper in `client/`) |
 | `client/platform/families.json` | Which adapter sources + build setup serve which Minecraft versions |
-| `client/platform/mojang/` | Official-mappings family, 1.16.1–26.3: `common/`, `fabric/`, `forge/` (EventBus 7, 1.21.6+), `forge-eb6/` (1.19–1.21.5), `forge-fml/` (1.16.1–1.18.2) |
+| `client/platform/mojang/` | Official-mappings family, 1.16.1–26.4.1: `common/`, `fabric/`, `forge/` (EventBus 7, 1.21.6+), `forge-eb6/` (1.19–1.21.5), `forge-fml/` (1.16.1–1.18.2) |
 | `client/platform/legacy/` | 1.8–1.12.2: `mcp/` + `forge/` (MCP names), `yarn/` + `fabric/` (Legacy Fabric, Legacy Yarn names) |
 | `client/platform/mcp13/` | 1.13.2 Forge: `common/` + `forge/` (MCP `stable_47-1.13.2` names, 1.13 API) |
 | `tools/port-version/` | `port.py` (generate `minecraft/`), `preprocess.py`, `validate_jar.py`, `make-branch.sh`, build templates, class remap tables |
@@ -115,7 +115,7 @@ python3 tools/port-version/port.py 1.20.1           # writes ./minecraft/<loader
 | `mc-build.yml` | push `mc/**`, dispatch `{minecraft}` | builds each loader of one version with its own JDK, validates the jar, publishes log + status JSON to `tooling/probe-output:builds/<mc>/` |
 | `mc-probe.yml` | dispatch | **API lookup for porting**: official signatures (Mojang mappings or unobfuscated jar), extra jars (javap), Forge MDK build files, tiny/CSV mapping blocks, arbitrary URLs. Output → `tooling/probe-output:<mc>/latest.txt` |
 | `mc-smoke.yml` | dispatch `{minecraft}` (dispatch only: runs third-party code) | builds the versions, then starts the real client headlessly (headlesshq/mc-runtime-test 4.5.1 + HeadlessMC under Xvfb), joins a world and quits; passes only if MCVoice logged `initialised` and no MCVoice error; results → `tooling/probe-output:smoke/<mc>/` |
-| `mc-ui.yml` | dispatch, `workflow_call` (also `mc-startup.yml` with `native_ui: true`) | native OS mouse tests for Updates buttons/browser dispatch and HUD corner resizing on 26.2/26.3, Fabric + Forge; screenshots and exact production jars in Actions artifacts; test mod excluded from production |
+| `mc-ui.yml` | dispatch, `workflow_call` (also `mc-startup.yml` with `native_ui: true`) | native OS mouse tests for Updates buttons/browser dispatch and HUD corner resizing on 26.2/26.3/26.4.1, Fabric + Forge; screenshots and exact production jars in Actions artifacts; test mod excluded from production |
 | `svc-interop.yml` | svc-compat changes, weekly, dispatch `{minecraft}` | Paper + real SVC plugin, bot + `SvcProbe`; verdict JSON → job summary and `tooling/probe-output:svc-interop/<mc>/` |
 | `version-matrix.yml` | tools/versions changes, weekly | regenerates `versions/versions.json` and **commits to main** (pull before pushing!) |
 | `release.yml` | dispatch `{version, minecraft, prerelease, images}` | full release; see `docs/releasing.md` |
@@ -244,7 +244,8 @@ git show FETCH_HEAD:<path>`).
   group flags are absent; every positional playback check remains mandatory.
   Group audio stays centred and checked against current members on every frame.
 * HUD clicks: `GuiAdapter.chatPointer()` polls the cursor while the chat is
-  open (Mojang `mouseHandler.xpos/ypos/isLeftPressed` stable 1.14.4-26.3;
+  open (26.4.1 uses scaled mouse coordinates and the SDL left-button mask,
+  Mojang `mouseHandler.xpos/ypos/isLeftPressed` stable 1.14.4-26.3;
   1.13.2 `mouseHelper.getMouseX/isLeftDown`; legacy LWJGL 2 `Mouse`).
 
 **Releases**
@@ -295,7 +296,10 @@ git show FETCH_HEAD:<path>`).
 
 ## Current state and next work (keep this section updated)
 
-* 26.4.1 port in validation. Java 25, resource format 104. Only CI-validated jars count as supported.
+* **26.4.1 client port** uses Java 25, resource format 104, single-argument
+  GUI and Fabric HUD extraction, Loom 1.20.2 and Gradle 9.9.0 for Fabric.
+  CI `51615642849` validated both jars. Select 26.4.1 in mc-startup for
+  fresh and saved-options checks. Minecraft 26.4 remains unverified.
 
 * **0.1.17 client UI released:** source `db027280` (PR #28/#29) adds quiet
   speaker/locally muted speaker nametag states, HUD corner resizing, centred
@@ -486,9 +490,9 @@ git show FETCH_HEAD:<path>`).
   background toggle, 10–32 px microphone sizing, Done/Cancel/Reset. Layout is
   saved in `hudLayout` in `config/mcvoice.json`, using normalized positions.
   This changes shared client code; the published 0.1.4 jars remain unchanged.
-* **Passing:** 62 Minecraft versions, 102 jars (`versions/build-status.json`).
-  * Every Forge release 1.8–1.12.2, 1.13.2 and 1.14.4–26.3.
-  * Fabric wherever Fabric API exists for 1.14.4–26.3.
+* **Passing:** 63 Minecraft versions, 104 jars (`versions/build-status.json`).
+  * Every Forge release 1.8–1.12.2, 1.13.2 and 1.14.4–26.3, plus 26.4.1.
+  * Fabric wherever Fabric API exists for 1.14.4–26.3, plus 26.4.1.
   * Legacy Fabric 1.8–1.8.9, 1.9.4, 1.10.2, 1.11.2, 1.12.2 (1.8.1–1.8.8
     without Legacy Fabric API).
 * **Earlier all-version stable release:** v0.1.4 (run 36308643678: 102/102 jars, 62/62 GitHub
