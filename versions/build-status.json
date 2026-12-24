@@ -939,6 +939,20 @@
         "run": "https://github.com/RavoxX/MCVoice/actions/runs/43300510219",
         "status": "pass"
       }
+    },
+    "26.4.1": {
+      "fabric": {
+        "commit": "00fa2ec44ffc59790984285eea2f9e969b25bb3f",
+        "jar": "mcvoice-0.1.18-mc26.4.1-fabric.jar",
+        "run": "https://github.com/RavoxX/MCVoice/actions/runs/51615642849",
+        "status": "pass"
+      },
+      "forge": {
+        "commit": "00fa2ec44ffc59790984285eea2f9e969b25bb3f",
+        "jar": "mcvoice-0.1.18-mc26.4.1-forge.jar",
+        "run": "https://github.com/RavoxX/MCVoice/actions/runs/51615642849",
+        "status": "pass"
+      }
     }
   },
   "schema": 1

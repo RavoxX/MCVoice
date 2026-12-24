@@ -68,6 +68,11 @@ jobs:
           set -euo pipefail
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y xvfb xdotool x11-utils imagemagick libgl1-mesa-dri libvulkan1 mesa-vulkan-drivers
           mkdir -p HeadlessMC
+          # Minecraft 26.4 skips Mesa's CPU Vulkan device unless explicitly allowed.
+          graphics=""
+          if [ "$MC" = 26.4.1 ]; then
+            graphics="-Drenderpearl.vulkan.allowcpudevice=true"
+          fi
           cat > HeadlessMC/config.properties <<EOF
           hmc.java.versions=$JAVA_HOME/bin/java
           hmc.gamedir=$PWD/run
@@ -75,7 +80,7 @@ jobs:
           hmc.offline=true
           hmc.rethrow.launch.exceptions=true
           hmc.exit.on.failed.command=true
-          hmc.jvmargs=-Djava.awt.headless=true -Xmx3G
+          hmc.jvmargs=-Djava.awt.headless=true -Xmx3G $graphics
           EOF
           curl -fsSL https://github.com/3arthqu4ke/headlessmc/releases/download/2.10.0/headlessmc-launcher-2.10.0.jar -o hmc.jar
           if [ ! -f "$HOME/.minecraft/versions/$MC/$MC.json" ]; then

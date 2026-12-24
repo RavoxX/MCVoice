@@ -3,7 +3,8 @@ def smokeRoot = new File(rootDir, '../../tools/mc-smoke/startup')
 def smokeLoader = rootDir.name
 sourceSets {
     startupSmoke {
-        java.srcDirs = [new File(smokeRoot, 'common'), new File(smokeRoot, smokeLoader)]
+        java.srcDirs = [new File(smokeRoot, 'common'), new File(smokeRoot, smokeLoader),
+                        new File(smokeRoot, "keys-${project.minecraft_version}")]
         compileClasspath = sourceSets.main.compileClasspath + sourceSets.main.output
     }
 }

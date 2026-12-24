@@ -89,9 +89,9 @@ Matrix generated at 2026-12-24T15:33:15Z; latest release in Mojang manifest: `26
 | 26.2 | 25 | PASS | PASS | 26.2-65.1.10 | 0.20.1 |
 | 26.3 | 25 | PASS | PASS | 26.3-66.1.13 | 0.20.1 |
 | 26.4 | 25 | not built | not built | 26.4-67.0.8 | 0.20.1 |
-| 26.4.1 | 25 | not built | not built | 26.4.1-68.0.2 | 0.20.1 |
+| 26.4.1 | 25 | PASS | PASS | 26.4.1-68.0.2 | 0.20.1 |
 
-**102** Minecraft/loader combinations currently pass CI.
+**104** Minecraft/loader combinations currently pass CI.
 
 ## Unavailable combinations
 

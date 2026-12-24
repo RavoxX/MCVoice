@@ -16,7 +16,7 @@ on:
         options: ["26.3", "26.4.1"]
         default: "26.3"
       native_ui:
-        description: Test native update-menu clicks and HUD corner resizing on 26.2 and 26.3
+        description: Test native update-menu clicks and HUD corner resizing on 26.2, 26.3 and 26.4.1
         type: boolean
         default: false
 
@@ -75,6 +75,11 @@ jobs:
           set -euo pipefail
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y xvfb x11-xserver-utils libgl1-mesa-dri libvulkan1 mesa-vulkan-drivers
           mkdir -p HeadlessMC
+          # Minecraft 26.4 skips Mesa's CPU Vulkan device unless explicitly allowed.
+          graphics=""
+          if [ "$MC" = 26.4.1 ]; then
+            graphics="-Drenderpearl.vulkan.allowcpudevice=true"
+          fi
           cat > HeadlessMC/config.properties <<EOF
           hmc.java.versions=$JAVA_HOME/bin/java
           hmc.gamedir=$PWD/run
@@ -82,7 +87,7 @@ jobs:
           hmc.offline=true
           hmc.rethrow.launch.exceptions=true
           hmc.exit.on.failed.command=true
-          hmc.jvmargs=-Djava.awt.headless=true -Xmx3G
+          hmc.jvmargs=-Djava.awt.headless=true -Xmx3G $graphics
           EOF
           curl -fsSL https://github.com/3arthqu4ke/headlessmc/releases/download/2.10.0/headlessmc-launcher-2.10.0.jar -o hmc.jar
           # HeadlessMC prompts before downloading an already cached version.
@@ -137,7 +142,8 @@ jobs:
           PY
           cp run/options.txt evidence/upgrade-input.txt
           # --command joins/reparses argv, losing shell quotes around multi-word values.
-          printf '\nhmc.jvmargs=-Djava.awt.headless=true -Dmcvoice.smoke.upgrade=true -Xmx3G\nhmc.gameargs=--quickPlaySingleplayer mcvoice-smoke\n' >> HeadlessMC/config.properties
+          sed -i '/^hmc\.jvmargs=/s/$/ -Dmcvoice.smoke.upgrade=true/' HeadlessMC/config.properties
+          printf '\nhmc.gameargs=--quickPlaySingleplayer mcvoice-smoke\n' >> HeadlessMC/config.properties
           timeout 600 xvfb-run -a java -Dhmc.check.xvfb=true -jar hmc.jar --command launch "$HMC_VERSION"
           test -f run/smoke-upgrade.pass
           cp run/logs/latest.log evidence/upgrade.log

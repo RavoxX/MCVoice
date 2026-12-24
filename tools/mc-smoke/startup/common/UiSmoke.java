@@ -25,7 +25,7 @@ import dev.mcvoice.client.ui.VoiceControls;
 import dev.mcvoice.client.ui.widget.TextField;
 import dev.mcvoice.platform.mc.McScreen;
 import net.minecraft.client.input.CharacterEvent;
-import net.minecraft.client.input.KeyEvent;
+import static dev.mcvoice.smoke.TestKeys.keyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.input.MouseButtonInfo;
 import net.minecraft.client.Minecraft;
@@ -66,13 +66,13 @@ final class UiSmoke {
         McScreen screen = new McScreen(bindings);
         Canvas canvas = new Canvas(); canvas.draw(bindings);
         click(screen, canvas.find("Push to Talk:"));
-        screen.keyPressed(new KeyEvent(InputConstants.KEY_P, InputConstants.KEY_P, 0));
+        screen.keyPressed(keyEvent(InputConstants.KEY_P, InputConstants.KEY_P, 0));
         require(key.saveString().equals("key.keyboard.p") && client.keyBound(Action.PUSH_TO_TALK), "SDL keyboard binding did not reach registered production mapping");
         canvas.draw(bindings); click(screen, canvas.find("Push to Talk:"));
         screen.mouseClicked(mouse(20,20,InputConstants.MOUSE_BUTTON_RIGHT), false);
         require(key.saveString().equals("key.mouse.right"), "SDL mouse binding used the normalized UI button instead of native SDL input");
         canvas.draw(bindings); click(screen, canvas.find("Push to Talk:"));
-        screen.keyPressed(new KeyEvent(InputConstants.KEY_ESCAPE, InputConstants.KEY_ESCAPE, 0));
+        screen.keyPressed(keyEvent(InputConstants.KEY_ESCAPE, InputConstants.KEY_ESCAPE, 0));
         require(key.isUnbound() && !client.keyBound(Action.PUSH_TO_TALK), "Escape did not clear the binding safely");
         net.minecraft.client.KeyMapping.setAll();
         VoiceMenuScreen menu = new VoiceMenuScreen(client); canvas.draw(menu);
@@ -202,7 +202,7 @@ final class UiSmoke {
             {InputConstants.KEY_DOWN, UiScreen.KEY_DOWN}, {InputConstants.KEY_HOME, UiScreen.KEY_HOME},
             {InputConstants.KEY_END, UiScreen.KEY_END}, {InputConstants.KEY_A, -1}};
         for (int[] pair : keys) {
-            screen.keyPressed(new KeyEvent(pair[0], 0, 0));
+            screen.keyPressed(keyEvent(pair[0], 0, 0));
             require(received[0] == pair[1], "SDL navigation key translation failed");
         }
     }
@@ -261,7 +261,7 @@ final class UiSmoke {
         screen.removed();
         require(!SDLKeyboard.SDL_TextInputActive(Minecraft.getInstance().getWindow().handle()), "SDL text input stayed active after screen removal");
         require(canvas.texts.stream().noneMatch(t -> t.value.equals("Bob")), "SDL player search did not filter results");
-        screen.keyPressed(new KeyEvent(InputConstants.KEY_BACKSPACE, 0, 0)); canvas.draw(settings);
+        screen.keyPressed(keyEvent(InputConstants.KEY_BACKSPACE, 0, 0)); canvas.draw(settings);
         canvas.find("Alice");
     }
 
@@ -291,9 +291,9 @@ final class UiSmoke {
         require(SDLKeyboard.SDL_TextInputActive(mc.getWindow().handle()), "Focused field did not start native SDL text input");
         mc.keyboardHandler.textInput(mc.getWindow().handle(), "a");
         require(value[0].equals("a"), "Minecraft native text-input dispatch did not reach focused field");
-        screen.keyPressed(new KeyEvent(InputConstants.KEY_BACKSPACE, 0, 0));
+        screen.keyPressed(keyEvent(InputConstants.KEY_BACKSPACE, 0, 0));
         require(value[0].isEmpty(), "SDL Backspace did not edit text");
-        screen.keyPressed(new KeyEvent(InputConstants.KEY_RETURN, 0, 0));
+        screen.keyPressed(keyEvent(InputConstants.KEY_RETURN, 0, 0));
         require(!field.focused(), "SDL Enter did not finish text input");
         require(!SDLKeyboard.SDL_TextInputActive(mc.getWindow().handle()), "Blur did not stop SDL text input");
         screen.mouseClicked(mouse(10, 10, InputConstants.MOUSE_BUTTON_LEFT), false);
