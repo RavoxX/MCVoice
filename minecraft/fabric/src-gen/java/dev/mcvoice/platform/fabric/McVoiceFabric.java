@@ -88,7 +88,11 @@ public final class McVoiceFabric implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(mc -> client.clientTick());
 
         HudElementRegistry.addLast(McIds.id("mcvoice", "hud"),
+
+
+
             (graphics, delta) -> client.renderHud(new McCanvas(graphics)));
+
 
 
 
