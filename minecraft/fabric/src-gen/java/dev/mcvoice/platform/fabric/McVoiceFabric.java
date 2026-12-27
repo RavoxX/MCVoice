@@ -94,6 +94,10 @@ public final class McVoiceFabric implements ClientModInitializer {
 
 
 
+
+
+
+
         // Fabric API for 1.14 has no HUD callback: dev.mcvoice.platform.fabric.mixin.GuiMixin calls renderHud()
 
         ClientPlayConnectionEvents.DISCONNECT.register((handler, mc) -> client.invalidateWorld("disconnect"));
