@@ -95,8 +95,14 @@ resolved at generation time by `tools/port-version/preprocess.py`. See
    then to a per-speaker `JitterBuffer`. `SpatialMixer` pulls one frame per
    speaker every 20 ms. **Before mixing it re-runs `PlaybackValidator`**
    against the newest snapshot: the speaker must be a tracked player entity in
-   the current world, in range, and not muted or deafened. Panning and
-   attenuation use local entity positions only. Voice-group frames (mode 2)
+   the current world, in range, and not muted or deafened. The shared Java 8 mixer uses
+   only local entity positions and listener yaw and pitch. With `spatialAudio`
+   enabled (default), it combines equal-power stereo gains with up to 30 samples
+   of interaural delay at 48 kHz, far-ear filtering and approximate elevation
+   and rear tone cues. This is a lightweight headphone model without measured
+   HRTFs. Rejection, channel changes and flushes clear filter history. Turning
+   off 3D Audio centers proximity playback and preserves distance falloff.
+   Voice-group frames (mode 2)
    instead need the speaker in the current group member list and are mixed
    centred.
 

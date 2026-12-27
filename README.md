@@ -13,8 +13,11 @@ and working Updates links without headless AWT. See
 [release verification](docs/release-0.1.17.md) and
 [controls and limitations](docs/nametag-presence-and-hud.md).
 
-* Positional 3D audio (equal-power stereo panning, distance attenuation),
-  Opus at 48 kHz in 20 ms frames, a jitter buffer and a whisper mode.
+* **3D Audio** is on by default for nearby voices and whispers. Headphones
+  make it easier to hear direction as you turn or look up and down. Switch
+  it off in **Settings → Audio** to center voices while keeping distance
+  falloff. Group voice stays centered either way.
+* Opus at 48 kHz in 20 ms frames, a jitter buffer and a whisper mode.
 * **The local entity rule.** Positional voice from a speaker is played only
   while they currently exist as a tracked player entity in the listener's own
   Minecraft world, within range. This holds on proxy networks
@@ -43,6 +46,10 @@ and working Updates links without headless AWT. See
   supported jar is built and validated by CI (see below).
 
 ## Supported Minecraft versions
+
+Minecraft **1.21.11** is the target of the 0.1.19 3D Audio update.
+[Fabric and Forge passed world entry and shutdown tests](https://github.com/RavoxX/MCVoice/actions/runs/52168494639)
+on Java 21. For Fabric, install Fabric API for 1.21.11 alongside MCVoice.
 
 Minecraft **26.4.1** uses Java 25. [CI validated both jars](https://github.com/RavoxX/MCVoice/actions/runs/51615642849)
 with Fabric Loader 0.20.1 and Fabric API 0.170.1+26.4.1, or Forge 68.0.2.
