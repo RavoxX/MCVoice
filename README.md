@@ -13,8 +13,11 @@ and working Updates links without headless AWT. See
 [release verification](docs/release-0.1.17.md) and
 [controls and limitations](docs/nametag-presence-and-hud.md).
 
-* Positional 3D audio (equal-power stereo panning, distance attenuation),
-  Opus at 48 kHz in 20 ms frames, a jitter buffer and a whisper mode.
+* **3D Audio** is on by default for nearby voices and whispers. Headphones
+  make it easier to hear direction as you turn or look up and down. Switch
+  it off in **Settings → Audio** to center voices while keeping distance
+  falloff. Group voice stays centered either way.
+* Opus at 48 kHz in 20 ms frames, a jitter buffer and a whisper mode.
 * **The local entity rule.** Positional voice from a speaker is played only
   while they currently exist as a tracked player entity in the listener's own
   Minecraft world, within range. This holds on proxy networks
