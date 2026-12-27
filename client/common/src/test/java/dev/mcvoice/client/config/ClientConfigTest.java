@@ -15,6 +15,14 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 class ClientConfigTest {
+    @Test void spatialAudioDefaultsOnAndCanBeSavedOff() throws Exception {
+        ClientConfig c = load("{}");
+        assertEquals(true, c.spatialAudio);
+        c.spatialAudio = false;
+        c.save();
+        assertFalse(ClientConfig.load(dir.toFile()).spatialAudio);
+    }
+
     @Test void directoryFilterAndUpdatePreferenceDefaultAndPersist() throws Exception {
         ClientConfig c = load("{}");
         assertEquals(false, c.groupServerOnly); assertEquals(true, c.checkForUpdates);
