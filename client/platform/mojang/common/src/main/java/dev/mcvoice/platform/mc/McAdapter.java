@@ -403,6 +403,12 @@ public final class McAdapter implements MinecraftAdapter {
                 return null;
             }
             Minecraft m = mc();
+            //#if MC >= 26.4
+            int buttons = org.lwjgl.sdl.SDLMouse.SDL_GetMouseState(null, null);
+            return new int[] {(int) m.mouseHandler.getScaledXPos(m.getWindow()),
+                (int) m.mouseHandler.getScaledYPos(m.getWindow()),
+                (buttons & org.lwjgl.sdl.SDLMouse.SDL_BUTTON_LMASK) != 0 ? 1 : 0};
+            //#else
             // window pixels -> GUI coordinates, as Minecraft itself converts mouse input
             //#if MC >= 1.15
             double sx = (double) m.getWindow().getGuiScaledWidth() / Math.max(1, m.getWindow().getScreenWidth());
@@ -413,6 +419,7 @@ public final class McAdapter implements MinecraftAdapter {
             //#endif
             return new int[] {(int) (m.mouseHandler.xpos() * sx), (int) (m.mouseHandler.ypos() * sy),
                 m.mouseHandler.isLeftPressed() ? 1 : 0};
+            //#endif
         }
     };
 
