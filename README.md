@@ -47,6 +47,10 @@ and working Updates links without headless AWT. See
 
 ## Supported Minecraft versions
 
+Minecraft **1.21.11** is the target of the 0.1.19 3D Audio update.
+[Fabric and Forge passed world entry and shutdown tests](https://github.com/RavoxX/MCVoice/actions/runs/52168494639)
+on Java 21. For Fabric, install Fabric API for 1.21.11 alongside MCVoice.
+
 Minecraft **26.4.1** uses Java 25. [CI validated both jars](https://github.com/RavoxX/MCVoice/actions/runs/51615642849)
 with Fabric Loader 0.20.1 and Fabric API 0.170.1+26.4.1, or Forge 68.0.2.
 Choose the jar matching your loader and exact Minecraft version. Minecraft
