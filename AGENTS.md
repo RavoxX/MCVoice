@@ -296,6 +296,12 @@ git show FETCH_HEAD:<path>`).
 
 ## Current state and next work (keep this section updated)
 
+* **0.1.19 client candidate for Minecraft 1.21.11** adds a default-on 3D Audio switch under Audio.
+  Shared proximity and whisper playback use yaw, pitch, ear delay and filtering.
+  Disabled playback keeps distance falloff. Groups remain centered. The local
+  client suite passed 154 tests with the Go backend. Run `52168494639` built
+  and validated both jars and passed the world entry and shutdown tests.
+
 * **26.4.1 client port** uses Java 25, resource format 104, single-argument
   GUI and Fabric HUD extraction, Loom 1.20.2 and Gradle 9.9.0 for Fabric.
   CI `51615642849` validated both jars. Select 26.4.1 in mc-startup for
