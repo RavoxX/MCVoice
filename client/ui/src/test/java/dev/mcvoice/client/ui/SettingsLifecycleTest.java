@@ -7,6 +7,35 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class SettingsLifecycleTest {
+    @Test void audioTabTogglesSpatialPlaybackOnSmallScreens() {
+        ClientConfig config = new ClientConfig();
+        VoiceControls controls = (VoiceControls) Proxy.newProxyInstance(getClass().getClassLoader(),
+            new Class<?>[]{VoiceControls.class}, (p, m, a) -> {
+                switch (m.getName()) {
+                    case "config": return config;
+                    case "transportStatus": return TransportStatus.CLOUD;
+                    case "availableUpdate": return "";
+                    case "pushToTalkKey": return "V";
+                    case "inputLevelDb": return -60.0;
+                    default: return false;
+                }
+            });
+        SettingsScreen screen = new SettingsScreen(controls);
+        SettingsPlayersTest.Canvas canvas = new SettingsPlayersTest.Canvas();
+        canvas.height = 240;
+        canvas.draw(screen);
+        Widget audio = screen.widgets.get(1);
+        screen.mouseClicked(audio.x + 1, audio.y + 1, 0);
+        canvas.draw(screen);
+        assertTrue(canvas.texts.contains("3D Audio: On"));
+        Widget toggle = screen.widgets.get(screen.widgets.size() - 3);
+        assertTrue(toggle.y + toggle.h <= screen.widgets.get(screen.widgets.size() - 1).y);
+        screen.mouseClicked(toggle.x + 1, toggle.y + 1, 0);
+        canvas.draw(screen);
+        assertFalse(config.spatialAudio);
+        assertTrue(canvas.texts.contains("3D Audio: Off"));
+    }
+
     @Test void tabDoneAndNativeCloseAllStopTheMonitor() {
         int[] stopped={0},applied={0};ClientConfig config=new ClientConfig();
         VoiceControls controls=(VoiceControls)Proxy.newProxyInstance(getClass().getClassLoader(),new Class<?>[]{VoiceControls.class},(p,m,a)->{
