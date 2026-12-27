@@ -88,7 +88,11 @@ public final class McVoiceFabric implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(mc -> client.clientTick());
         //#if MC >= 1.21.6
         HudElementRegistry.addLast(McIds.id("mcvoice", "hud"),
+            //#if MC >= 26.4
+            graphics -> client.renderHud(new McCanvas(graphics)));
+            //#else
             (graphics, delta) -> client.renderHud(new McCanvas(graphics)));
+            //#endif
         //#elif MC >= 1.16
         HudRenderCallback.EVENT.register((graphics, delta) -> client.renderHud(new McCanvas(graphics)));
         //#elif MC >= 1.15
