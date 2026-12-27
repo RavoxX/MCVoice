@@ -296,7 +296,7 @@ git show FETCH_HEAD:<path>`).
 
 ## Current state and next work (keep this section updated)
 
-* **Unreleased client change** adds a default-on 3D Audio switch under Audio.
+* **0.1.19 client candidate for Minecraft 1.21.11** adds a default-on 3D Audio switch under Audio.
   Shared proximity and whisper playback use yaw, pitch, ear delay and filtering.
   Disabled playback keeps distance falloff. Groups remain centered. The local
   client suite passed 154 tests with the Go backend. No new jars published.
