@@ -12,6 +12,7 @@ final class SpeakerStream {
     final SequenceUnwrapper unwrap = new SequenceUnwrapper();
     final short[] pcm = new short[OpusCodec.FRAME_SAMPLES];
     long senderEpoch = -1;
+    final BinauralFilter spatial = new BinauralFilter();
     double gainL, gainR;
     long lastFrameMs;
     volatile long lastEnqueueMs = Long.MIN_VALUE / 2;
@@ -28,6 +29,7 @@ final class SpeakerStream {
 
     void flush() {
         talking = false;
+        spatial.reset();
         jitter.reset();
         decoder.reset();
         decoderMode = -1;

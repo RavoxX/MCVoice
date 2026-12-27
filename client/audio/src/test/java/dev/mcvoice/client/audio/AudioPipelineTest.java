@@ -1,5 +1,6 @@
 package dev.mcvoice.client.audio;
 
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -175,6 +176,95 @@ class AudioPipelineTest {
             right += rms(out, 2, 1);
         }
         assertTrue(left > right * 3, "source on the left: L=" + left + " R=" + right);
+    }
+
+    @Test
+    void earDelayAndResetAcrossFrames() {
+        BinauralFilter filter = new BinauralFilter();
+        short[] impulse = new short[960];
+        impulse[959] = 10000;
+        filter.aim(1, 0, 0, 1, 0, 0);
+        int[] first = new int[1920];
+        filter.mix(impulse, first, 1, 1, 1, 1);
+        assertEquals(10000, first[1918]);
+        assertEquals(0, first[1919]);
+        int[] next = new int[1920];
+        filter.mix(new short[960], next, 1, 1, 1, 1);
+        assertEquals(0, next[57]);
+        assertTrue(next[59] > 0);
+        filter.mix(impulse, first, 1, 1, 1, 1);
+        filter.reset();
+        filter.aim(1, 0, 0, 1, 0, 0);
+        int[] silent = new int[1920];
+        filter.mix(new short[960], silent, 1, 1, 1, 1);
+        assertArrayEquals(new int[1920], silent);
+    }
+
+    private int onset(double y, double z, float pitch) {
+        BinauralFilter filter = new BinauralFilter();
+        filter.aim(0, y, z, 1, 0, pitch);
+        short[] impulse = new short[960];
+        impulse[0] = 10000;
+        int[] samples = new int[1920];
+        filter.mix(impulse, samples, 1, 1, 1, 1);
+        assertEquals(samples[0], samples[1]);
+        return samples[0];
+    }
+
+    @Test
+    void elevationAndRearCuesFollowHeadPitch() {
+        int front = onset(0, 1, 0);
+        assertTrue(onset(1, 0, 0) > front);
+        assertTrue(onset(-1, 0, 0) < front);
+        assertTrue(onset(0, -1, 0) < front);
+        assertEquals(front, onset(1, 0, -90));
+        assertEquals(front, onset(-1, 0, 90));
+    }
+
+    @Test
+    void disablingSpatialAudioCentersSvcWithoutBypassingRangeOrTracking() {
+        SpatialMixer mixer = new SpatialMixer();
+        SpatialMixer.Settings flat = new SpatialMixer.Settings() {
+            public boolean spatialAudio() { return false; }
+            public double masterVolume() { return 1; }
+            public double volumeOf(UUID u) { return 1; }
+            public double range(int mode) { return 8; }
+        };
+        OpusCodec.Encoder enc = new OpusCodec.Encoder(32000);
+        byte[] pkt = new byte[1000];
+        double near = 0, far = 0;
+        for (int f = 0; f < 32; f++) {
+            int n = enc.encode(sine(300, 12000, f * 960), pkt);
+            mixer.enqueueExtended(SPEAKER, f, 1, 0, pkt, 0, n, f * 20L);
+            short[] out = mixer.mixFrame(snapWith(f != 31, f < 18 ? 2 : f < 30 ? 7 : f == 30 ? 9 : 2),
+                VALIDATOR, f < 10 ? SETTINGS : flat, f * 20L);
+            if (f == 9) assertTrue(rms(out, 2, 0) > 3 * rms(out, 2, 1));
+            if (f < 10) continue;
+            for (int i = 0; i < out.length; i += 2) assertEquals(out[i], out[i + 1]);
+            if (f == 16) near = rms(out, 2, 0);
+            if (f == 28) far = rms(out, 2, 0);
+            if (f >= 30) assertEquals(0, rms(out, 1, 0));
+        }
+        assertTrue(far > 0 && near > 3 * far);
+    }
+
+    @Test
+    void groupsStayCenteredEvenWithSpatialAudioAndNoTrackedEntity() {
+        SpatialMixer mixer = new SpatialMixer();
+        OpusCodec.Encoder enc = new OpusCodec.Encoder(32000);
+        byte[] pkt = new byte[1000];
+        double energy = 0;
+        for (int f = 0; f < 14; f++) {
+            int n = enc.encode(sine(300, 12000, f * 960), pkt);
+            mixer.enqueue(SPEAKER, 1, f, PlaybackValidator.MODE_GROUP, 0, pkt, 0, n, f * 20L);
+            short[] out = mixer.mixFrame(snapWith(false, 0), (world, id, mode) -> {
+                assertEquals(PlaybackValidator.MODE_GROUP, mode);
+                return PlaybackDecision.ACCEPT;
+            }, SETTINGS, f * 20L);
+            energy += rms(out, 1, 0);
+            for (int i = 0; i < out.length; i += 2) assertEquals(out[i], out[i + 1]);
+        }
+        assertTrue(energy > 1000);
     }
 
     @Test
