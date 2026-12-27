@@ -38,7 +38,7 @@ jobs:
           python-version: "3.12"
       - name: Generate matrix from official metadata
         if: github.event_name != 'pull_request'
-        run: python3 tools/versions/generate_matrix.py --min 1.8 --max 26.3
+        run: python3 tools/versions/generate_matrix.py --min 1.8 --max 26.4.1
       - name: Probe Gradle toolchains
         if: github.event_name != 'pull_request'
         run: python3 tools/versions/probe_toolchains.py
