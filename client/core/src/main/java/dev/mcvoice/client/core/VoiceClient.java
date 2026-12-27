@@ -436,6 +436,8 @@ public final class VoiceClient implements VoiceControls, WorldTracker.Listener, 
     };
 
     private final SpatialMixer.Settings mixSettings = new SpatialMixer.Settings() {
+        public boolean spatialAudio() { return config.spatialAudio; }
+
         public double masterVolume() {
             return config.masterVolume;
         }
