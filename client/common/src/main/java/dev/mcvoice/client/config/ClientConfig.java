@@ -61,6 +61,7 @@ public final class ClientConfig {
     // --- playback
     public volatile double normalDistance = 48;
     public volatile double whisperDistance = 8;
+    public volatile boolean spatialAudio = true;
     public volatile double masterVolume = 1.0;
     public final Map<UUID, Double> playerVolume = new ConcurrentHashMap<UUID, Double>();
     public final Set<UUID> mutedPlayers = Collections.newSetFromMap(new ConcurrentHashMap<UUID, Boolean>());
@@ -172,6 +173,7 @@ public final class ClientConfig {
         deafened = Json.bool(m, "deafened", deafened);
         normalDistance = clamp(Json.num(m, "normalDistance", normalDistance), 1, 256);
         whisperDistance = clamp(Json.num(m, "whisperDistance", whisperDistance), 1, 64);
+        spatialAudio = Json.bool(m, "spatialAudio", spatialAudio);
         masterVolume = clamp(Json.num(m, "masterVolume", masterVolume), 0, 2);
         Map<String, Object> pv = Json.objAt(m, "playerVolume");
         if (pv != null) {
@@ -225,6 +227,7 @@ public final class ClientConfig {
         m.put("deafened", deafened);
         m.put("normalDistance", normalDistance);
         m.put("whisperDistance", whisperDistance);
+        m.put("spatialAudio", spatialAudio);
         m.put("masterVolume", masterVolume);
         Map<String, Object> pv = new LinkedHashMap<String, Object>();
         for (Map.Entry<UUID, Double> e : playerVolume.entrySet()) {
