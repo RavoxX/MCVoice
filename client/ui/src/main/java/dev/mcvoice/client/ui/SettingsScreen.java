@@ -274,10 +274,15 @@ public final class SettingsScreen extends BaseScreen {
             public void run() { v.playSpeakerTest(); }
         }), right, y);
         y += row;
-        place(new LevelMeter(panelW, new LevelMeter.Source() {
+        place(new LevelMeter(colW, new LevelMeter.Source() {
             public double levelDb() { return v.inputLevelDb(); }
             public double thresholdDb() { return cfg().voiceActivationThresholdDb; }
-        }), left, y);
+        }), left, y + 6);
+        place(toggle(colW, new Button.Label() {
+            public String get() { return "3D Audio: " + (cfg().spatialAudio ? "On" : "Off"); }
+        }, new Button.Action() {
+            public void run() { cfg().spatialAudio = !cfg().spatialAudio; }
+        }), right, y);
     }
 
     private int playersTop;
