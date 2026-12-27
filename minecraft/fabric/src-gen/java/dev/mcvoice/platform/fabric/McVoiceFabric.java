@@ -90,6 +90,10 @@ public final class McVoiceFabric implements ClientModInitializer {
 
 
 
+
+
+
+
         HudRenderCallback.EVENT.register((graphics, delta) -> client.renderHud(new McCanvas(graphics)));
 
 
