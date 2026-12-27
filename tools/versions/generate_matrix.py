@@ -18,7 +18,7 @@ Availability ("available") only states that a loader build exists upstream.
 Whether *we* support a combination is tracked separately in
 versions/build-status.json, which only CI writes (see tools/versions/status.py).
 
-Usage: generate_matrix.py [--min 1.8] [--max 26.3] [--out versions/versions.json]
+Usage: generate_matrix.py [--min 1.8] [--max 26.4.1] [--out versions/versions.json]
 Only the Python standard library is used so this runs on any CI image.
 """
 from __future__ import annotations
@@ -98,7 +98,7 @@ def build_jdk_for(runtime_java: int, mc: str) -> int:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--min", default="1.8")
-    ap.add_argument("--max", default="26.3")
+    ap.add_argument("--max", default="26.4.1")
     ap.add_argument("--out", default="versions/versions.json")
     args = ap.parse_args()
 
