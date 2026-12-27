@@ -28,6 +28,8 @@ public final class SpatialMixer {
     }
 
     public interface Settings {
+        default boolean spatialAudio() { return true; }
+
         double masterVolume();
 
         double volumeOf(UUID speaker);
@@ -82,6 +84,7 @@ public final class SpatialMixer {
             if (streams.get(speaker) != s) return; // clear/reaping won the race; next frame creates current state
             if (s.senderEpoch != senderEpoch) {
                 // the speaker changed world session: its sequence numbers restart
+                s.spatial.reset();
                 s.jitter.reset();
                 s.decoder.reset();
                 s.decoderMode = -1;
@@ -144,6 +147,7 @@ public final class SpatialMixer {
     public short[] mixFrame(WorldSnapshot snap, Validator validator, Settings settings, long nowMs) {
         java.util.Arrays.fill(mix, 0);
         double master = settings.masterVolume();
+        boolean spatial = groups != null && settings.spatialAudio();
         Iterator<SpeakerStream> it = active.values().iterator();
         while (it.hasNext()) {
             SpeakerStream s = it.next();
@@ -154,6 +158,7 @@ public final class SpatialMixer {
                 }
                 JitterBuffer.Result r = s.jitter.poll();
                 if (r == JitterBuffer.Result.EMPTY) {
+                    s.spatial.reset();
                     s.talking = false;
                     if (!s.jitter.active()) active.remove(s.speaker, s);
                     s.gainL = 0;
@@ -167,12 +172,14 @@ public final class SpatialMixer {
                 if (!d.accepted()) {
                     // Drain rejected traffic without decoding or mixing stale PCM into a fade.
                     if (!s.rejected) s.decoder.reset();
+                    s.spatial.reset();
                     s.rejected = true;
                     s.gainL = s.gainR = 0;
                     s.levelDb = -100;
                     continue;
                 }
                 if (r == JitterBuffer.Result.FRAME && s.jitter.outLen == 0 && (s.jitter.outFlags & 1) != 0) {
+                    s.spatial.reset();
                     s.talking = false;
                     s.decoder.reset();
                     s.gainL = s.gainR = 0;
@@ -182,6 +189,7 @@ public final class SpatialMixer {
                 s.rejected = false;
                 if (s.decoderMode != mode) {
                     s.decoder.reset();
+                    s.spatial.reset();
                     s.decoderMode = mode;
                 }
                 if (r == JitterBuffer.Result.FRAME) {
@@ -196,26 +204,29 @@ public final class SpatialMixer {
                     }
                     concealedFrames++;
                 }
-                double tl = 0, tr = 0;
-                if (mode == PlaybackValidator.MODE_GROUP) {
-                    // voice group: not positional, centred at the player's volume (spec 9.1)
-                    Spatializer.gains(0, master * settings.volumeOf(s.speaker), 1, g);
-                    tl = g[0];
-                    tr = g[1];
-                } else {
+                double volume = master * settings.volumeOf(s.speaker);
+                boolean directional = spatial && mode != PlaybackValidator.MODE_GROUP;
+                if (mode != PlaybackValidator.MODE_GROUP) {
                     TrackedPlayer p = snap.player(s.speaker);
                     double dist = snap.distanceTo(p);
-                    double att = Spatializer.attenuation(dist, settings.range(mode));
-                    double pan = Spatializer.pan(snap.x, snap.z, snap.yaw, p.x, p.z);
-                    double facing = Spatializer.facing(snap.x, snap.z, snap.yaw, p.x, p.z);
-                    Spatializer.gains(pan, att * master * settings.volumeOf(s.speaker), facing, g);
-                    tl = g[0];
-                    tr = g[1];
+                    volume *= Spatializer.attenuation(dist, settings.range(mode));
+                    if (directional) {
+                        s.spatial.aim(p.x - snap.x, p.y - snap.y, p.z - snap.z, dist, snap.yaw, snap.pitch);
+                        Spatializer.gains(s.spatial.pan, volume, s.spatial.front, g);
+                    }
                 }
+                if (!directional) {
+                    s.spatial.reset();
+                    g[0] = g[1] = volume;
+                    s.gainL = s.gainR = (s.gainL + s.gainR) * 0.5;
+                }
+                double tl = g[0], tr = g[1];
                 double sum = 0;
                 double l0 = s.gainL, r0 = s.gainR;
                 int n = OpusCodec.FRAME_SAMPLES;
-                if (l0 == tl && r0 == tr) {
+                if (directional) {
+                    sum = s.spatial.mix(s.pcm, mix, l0, r0, tl, tr);
+                } else if (l0 == tl && r0 == tr) {
                     for (int i = 0; i < n; i++) {
                         int v = s.pcm[i];
                         sum += (double) v * v;
