@@ -9,7 +9,7 @@ Mojang/Fabric/Legacy Fabric/Forge metadata) and `versions/build-status.json` (CI
   This is *not* support.
 * **N/A** - no loader build exists upstream for this Minecraft version.
 
-Matrix generated at 2026-12-24T15:33:15Z; latest release in Mojang manifest: `26.4.1`.
+Matrix generated at 2026-12-28T13:10:43Z; latest release in Mojang manifest: `26.4.1`.
 
 | Minecraft | Java | Forge | Fabric / Legacy Fabric | Forge version | Fabric loader |
 |---|---|---|---|---|---|
